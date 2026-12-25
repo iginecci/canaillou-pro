@@ -128,3 +128,5 @@ Trois lectures d'un même sujet, sans valeur inventée pour les deux produits :
 - **Marché :** 30 pâtées analysées en laboratoire et 5 pâtées proches (taux affichés).
 - **Seuils rénaux :** essais chez des chats sains, selon le phosphore ajouté et le ratio.
 - **Étiquette :** simulateur qui dessine la tolérance légale autour d'un taux affiché.
+
+**Ajout :** lecture « Estimation », ouverte par défaut. Trois sources croisées, 200 lots par produit, toujours nommés « estimés ». Elle ne départage pas les produits et reste hors verdict.
