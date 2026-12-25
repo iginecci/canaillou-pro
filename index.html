@@ -37,7 +37,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:#fff}
 canvas{display:block;width:100%;height:min(54vh,540px);min-height:330px;touch-action:pan-y;cursor:crosshair}
 #note{font-size:14px;color:var(--mut);padding-block:6px}
 .ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;max-width:720px;min-height:44px}.ctl[hidden]{display:none}
-#k-verdict{display:block}#k-verdict[hidden]{display:none}
+#k-verdict,#k-mineraux{display:block}#k-verdict[hidden],#k-mineraux[hidden],#k-label[hidden]{display:none}#k-label{display:grid;grid-template-columns:auto minmax(0,1fr) 56px;gap:0 14px;align-items:center}#k-label output{text-align:right}
 #tip{position:fixed;z-index:3;pointer-events:none;background:#fff;color:#000;font-size:13px;font-weight:500;padding:5px 9px;max-width:240px;transform:translate(-50%,-130%)}#tip[hidden]{display:none}
 </style>
 <section class="wrap">
@@ -49,6 +49,8 @@ canvas{display:block;width:100%;height:min(54vh,540px);min-height:330px;touch-ac
 <canvas id="cv" role="img" aria-label="Graphe"></canvas>
 <p id="note"></p>
 <div class="ctl" id="k-cout" hidden><label for="poids">Poids du chat</label><input type="range" id="poids" min="2.5" max="8" step="0.1" value="4"><output id="o-poids"></output></div>
+<div class="ctl" id="k-mineraux" hidden><fieldset class="seg" aria-label="Lecture"><label><input type="radio" name="cap" id="cap0" value="marche" checked>Marché</label><label><input type="radio" name="cap" id="cap1" value="seuils">Seuils rénaux</label><label><input type="radio" name="cap" id="cap2" value="label">Étiquette</label></fieldset>
+<div id="k-label" hidden><label for="ca">Calcium</label><input type="range" id="ca" min="0.05" max="1" step="0.01" value="0.25"><output id="o-ca"></output><label for="ph">Phosphore</label><input type="range" id="ph" min="0.05" max="1" step="0.01" value="0.22"><output id="o-ph"></output></div></div>
 <div class="ctl" id="k-verdict" hidden><fieldset class="seg" id="pre" aria-label="Pondération"></fieldset></div>
 </section>
 <div id="tip" hidden></div>
@@ -65,9 +67,10 @@ ul{padding-left:18px;max-width:80ch}li{margin-bottom:6px}.sm{font-size:14px}
 <section class="wrap" style="padding-bottom:36px">
 <div class="rec" aria-label="Recommandation"><div><p>Chat stérilisé</p><h2>Stérilisé, de peu</h2></div><div><p>Petit budget</p><h2>Adulte</h2></div><div><p>Reins, calculs urinaires</p><h2>Avis vétérinaire</h2></div></div>
 <details><summary>Pondération</summary><div id="w"></div></details>
-<details><summary>Données</summary><table><thead><tr><th>Valeur</th><th>Stérilisé</th><th>Adulte</th></tr></thead><tbody id="tb"></tbody></table></details>
+<details><summary>Données</summary><table><thead><tr><th>Valeur</th><th>Stérilisé</th><th>Adulte</th></tr></thead><tbody id="tb"></tbody></table><table><thead><tr><th>Pâtées proches, taux affichés</th><th>Ca %</th><th>P %</th><th>Ca/P</th></tr></thead><tbody id="tc"></tbody></table></details>
 <details><summary>Méthode et sources</summary><ul class="sm">
-<li>Taux : base Wouafmiaou (2025 et 2023), à vérifier sur le sachet.</li>
+<li>Taux : Intermarché et base Wouafmiaou pour Stérilisé, Wouafmiaou seule (2023) pour Adulte. À vérifier sur le sachet.</li>
+<li>Ca/P : le taux de cendres, 2,5 %, ne permet pas de le déduire. À demander au fabricant : calcium, phosphore total et phosphates ajoutés, en analyse de lot.</li>
 <li>Prix : 1,84 € et 1,67 € les 4 sachets, 25 décembre 2026, Hyper Paris 13e.</li>
 <li>Énergie métabolisable : équation NRC 2006. Besoin : 75 kcal × poids^0,67 (FEDIAF, chat stérilisé).</li>
 <li>Lots simulés : 200 par produit, tirage uniforme dans les tolérances UE (protéines ± 2 points, gras −2 à +4). Compositions dépassant 100 % écartées. Répartition réelle inconnue.</li>
@@ -82,7 +85,9 @@ ul{padding-left:18px;max-width:80ch}li{margin-bottom:6px}.sm{font-size:14px}
 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4473177/">Essai sur l'humidité de l'aliment</a>, 69 chats stérilisés, 8 semaines</li>
 <li><a href="https://dx.doi.org/10.2460/ajvr.2004.65.1708">Gras, énergie et stérilisation</a>, 24 chats (résumé)</li>
 <li><a href="https://jn.nutrition.org/article/S0022-3166(22)15957-2/fulltext">Prise de poids après castration</a> (résumé) : triglycérides inchangés ; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5549355/">profils lipidiques avant et après stérilisation</a>, 12 chats sains : variations selon le sexe</li>
-<li><a href="https://www.cambridge.org/core/journals/british-journal-of-nutrition/article/gonadectomy-and-high-dietary-fat-but-not-high-dietary-carbohydrate-induce-gains-in-body-weight-and-fat-of-domestic-cats/BBC3F271F5BECB9B68B44EAEB9BBBD03">Backus et al.</a> et <a href="https://www.cambridge.org/core/journals/british-journal-of-nutrition/article/effects-of-two-commercially-available-feline-diets-on-glucose-and-insulin-concentrations-insulin-sensitivity-and-energetic-efficiency-of-weight-gain/C661C01D0576513D6036FC06165A2076">synthèse des régimes testés</a> : 9, 25, 44 et 64 % de gras</li></ul></details>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6979088/">Calcium et phosphore mesurés dans 82 aliments pour chats</a>, dont 30 pâtées, 2020</li>
+<li><a href="https://www.sciencedirect.com/science/article/pii/S1090023322000570">Phosphore et rein du chat</a>, revue des essais et seuil proposé</li>
+<li>Taux affichés : <a href="https://www.ultrapremiumdirect.com/produits/pack-bi-nutrition-pour-chat-7-kg-croquettes-chat-sterilise-et-96-sachets-fraicheur-sans-cereales-tendres-eminces-en-sauce/01100101/">Ultra Premium Direct</a>, <a href="https://lafermedemarine.fr/patees/1698-eminces-en-sauce-sans-cereales-12x100g-3662852003195.html">Ferme de Marine</a>, <a href="https://www.wouafmiaou.com/concept-for-life-sterilised-cats-en-sauce-1735.html">Concept for Life</a>, <a href="https://www.carnilove.co.uk/p/cat-food/wet-cat/pouches-cat/gravy-multipack/">Carnilove</a>, <a href="https://www.transpartsbase.com/product/brit-pouch-sterilised-with-salmon-wetfood-for-cat-85-g/">Brit</a></li><li><a href="https://www.cambridge.org/core/journals/british-journal-of-nutrition/article/gonadectomy-and-high-dietary-fat-but-not-high-dietary-carbohydrate-induce-gains-in-body-weight-and-fat-of-domestic-cats/BBC3F271F5BECB9B68B44EAEB9BBBD03">Backus et al.</a> et <a href="https://www.cambridge.org/core/journals/british-journal-of-nutrition/article/effects-of-two-commercially-available-feline-diets-on-glucose-and-insulin-concentrations-insulin-sensitivity-and-energetic-efficiency-of-weight-gain/C661C01D0576513D6036FC06165A2076">synthèse des régimes testés</a> : 9, 25, 44 et 64 % de gras</li></ul></details>
 </section>
 </main>
 <script>
@@ -130,10 +135,24 @@ const pos=Q.map(p=>{const b=Math.floor(p.L.sf),n=seen[p.k][b]=(seen[p.k][b]??-1)
 deco=()=>{for(const[u,v,s]of[[9,25,'gain −'],[44,64,'gain +']]){ln(x(u),h-24.5,x(v),h-24.5,WH);txt(s,(x(u)+x(v))/2,h-7,'center',WH,14,600)}for(const v of[9,25,44,64]){ln(x(v),y-h*.4,x(v),h-52,'#7a7a80');txt(v+' %',x(v),h-36,'center',WH,14,600)}ln(L,y,R,y,WH);txt('Stérilisé',L,y-10,'left');txt('Adulte',L,y+20,'left');mire(x(D.S.sf),y,'S','','');ln(x(D.S.sf),y-h*.4,x(D.S.sf),y-7,WH,2);txt('47 %',x(D.S.sf)+8,y-h*.4+8,'left',WH,16,600)};
 return p=>{const[b,n]=pos[Q.indexOf(p)],s=p.k==='S'?-1:1;return dot(x(b+.5),y+s*(12+n*pas),Math.min(z,pas*.8),lot(p)+`${fr(p.L.sf)} % de l’énergie vient du gras`,.9)}};
 
-const mineraux=()=>{const a=rep([0,3],[0,6],[0,1,2,3],[0,2,4,6],'Phosphore, g / 1 000 kcal','Calcium, g / 1 000 kcal');
-deco=()=>{cx.save();cx.beginPath();cx.moveTo(a.x(.85),a.y(1.7));cx.lineTo(a.x(3),a.y(6));cx.lineTo(a.x(3),a.y(3));cx.lineTo(a.x(1.33),a.y(1.33));cx.lineTo(a.x(.85),a.y(1.33));cx.closePath();cx.fillStyle='#1c1c20';cx.fill();cx.clip();for(let i=-h;i<w+h;i+=9)ln(i,h,i+h,0,'#55555c');cx.restore();a.ax();ln(a.x(0),a.y(0),a.x(3),a.y(6),WH);ln(a.x(0),a.y(0),a.x(3),a.y(3),WH);
-const tag=(s,x,y,al,z=13)=>{cx.font=`600 ${z}px Geist,system-ui,sans-serif`;const m=cx.measureText(s).width,X=al==='right'?x-m:x;cx.fillStyle='#000';cx.fillRect(X-5,y-z-2,m+10,z+9);txt(s,X,y,'left',WH,z,600)};
-tag('Ca/P = 2',a.x(2.2),a.y(4.4)-12,'right');tag('Ca/P = 1',a.x(2.95),a.y(2.95)+24,'right');tag('Zone FEDIAF',a.x(2.05),a.y(3.05),'left');txt('Stérilisé : aucune valeur',a.L+12,a.T+20,'left',col.S,14,600);txt('Adulte : aucune valeur',a.L+12,a.T+40,'left',col.A,14,600)};return hide};
+/* Ca/P : pâtées en sauce proches (taux affichés), analyses de laboratoire, essais rénaux */
+const PROCHES=[['Ultra Premium Direct, poulet',9.5,4.5,.4,2,82,.25,.22],['La Ferme de Marine, poulet',8,4.5,.5,2,82,.45,.45],['Concept for Life Sterilised',8.2,4,1,1.5,82,.36,.30],['Carnilove, faisan',9.5,4.8,1,2.5,80,.2,.2],['Brit Sterilised, saumon',6,3.5,.5,2.5,82,.2,.2]].map(([n,p,f,c,a,w,ca,ph])=>{const m=calc({p,f,c,a,w,e:0}).me;return{n,ca,ph,C:ca/m*1000,F:ph/m*1000}});
+const ESSAIS=[['Alexander, 6 semaines',3.6,.6,1],['Dobenecker, 2018',2,.4,1],['Alexander, 28 semaines',1.5,.9,1],['Coltherd, 30 semaines',1,1.04,0],['Coltherd, 30 semaines',1,1.27,0]];
+let spots=[];const AMB='#ffb000';
+const tag=(s,x,y,al='left',c=WH)=>{cx.font='600 13px Geist,system-ui,sans-serif';const m=cx.measureText(s).width,X=al==='right'?x-m:al==='center'?x-m/2:x;cx.fillStyle='#000';cx.fillRect(X-4,y-13,m+8,18);txt(s,X,y,'left',c,13,600)};
+const rond=(x,y,plein)=>{cx.beginPath();cx.arc(x,y,6,0,7);cx.fillStyle=plein?AMB:'#000';cx.fill();cx.strokeStyle=plein?AMB:WH;cx.lineWidth=2;cx.stroke()};
+const hach=(pts,c,pas=9)=>{cx.save();cx.beginPath();pts.forEach(p=>cx.lineTo(...p));cx.closePath();cx.clip();for(let i=-h;i<w+h;i+=pas)ln(i,h,i+h,0,c);cx.restore()};
+const capMode=()=>document.querySelector('[name=cap]:checked').value;
+const mineraux=()=>{const mode=capMode(),mob=w<520;
+if(mode==='seuils'){const a=rep([0,4],[0,2],[0,1,2,3,4],[0,1,2],'Phosphore inorganique ajouté, g / 1 000 kcal','Ca/P');spots=ESSAIS.map(([n,x,y,d])=>({x:a.x(x),y:a.y(y),t:`${n} : ${fr(x)} g, Ca/P ${fr(y,2)}, ${d?'effet rénal':'aucun effet observé'}`}));
+deco=()=>{hach([[a.x(0),a.y(1)],[a.x(1),a.y(1)],[a.x(1),a.y(2)],[a.x(0),a.y(2)]],'#4a4a50');a.ax();ln(a.x(1),a.T,a.x(1),a.B,WH);ln(a.L,a.y(1),a.R,a.y(1),WH);tag('seuil proposé',a.x(1)+8,a.T+14);ESSAIS.forEach(([,x,y,d])=>rond(a.x(x),a.y(y),d));tag('atteinte rénale',a.x(3.6)+8,a.y(.6)-14,'right',AMB);tag(mob?'DFG réduit':'albuminurie, DFG réduit',a.x(2)+12,a.y(.4)+20,'left',AMB);tag('échographie rénale',a.x(1.5)+12,a.y(.9)+20,'left',AMB);tag('aucun effet',a.x(1)+14,a.y(1.27)+4)};return hide}
+const a=rep([0,7],[0,9],[0,1,2,3,4,5,6,7],[0,2,4,6,8],'Phosphore, g / 1 000 kcal','Calcium, g / 1 000 kcal'),fond=()=>{hach([[a.x(.85),a.y(1.33)],[a.x(.85),a.y(1.7)],[a.x(4.5),a.y(9)],[a.x(7),a.y(9)],[a.x(7),a.y(7)],[a.x(1.33),a.y(1.33)]],'#3c3c42');a.ax();ln(a.x(0),a.y(0),a.x(4.5),a.y(9),MU);ln(a.x(0),a.y(0),a.x(7),a.y(7),WH)};
+if(mode==='label'){const ca=+$('ca').value,ph=+$('ph').value,m=(D.S.me+D.A.me)/2,C=v=>Math.min(9,Math.max(0,v)/m*1000),F=v=>Math.min(7,Math.max(0,v)/m*1000),x0=a.x(F(ph-.3)),x1=a.x(F(ph+.3)),y0=a.y(C(ca-.3)),y1=a.y(C(ca+.6)),X=a.x(F(ph)),Y=a.y(C(ca));$('o-ca').textContent=fr(ca,2)+' %';$('o-ph').textContent=fr(ph,2)+' %';spots=[{x:X,y:Y,t:`Exemple : ${fr(ca/m*1000)} g de Ca, ${fr(ph/m*1000)} g de P / 1 000 kcal`}];
+deco=()=>{fond();cx.fillStyle='#ffb00026';cx.fillRect(x0,y1,x1-x0,y0-y1);cx.strokeStyle=AMB;cx.lineWidth=2;cx.strokeRect(x0,y1,x1-x0,y0-y1);tag('valeurs réelles permises',(x0+x1)/2,y1+20,'center',AMB);ln(X-10,Y,X+10,Y,WH,2);ln(X,Y-10,X,Y+10,WH,2);tag('étiquette',X+12,Y-8)};return hide}
+spots=PROCHES.map(p=>({x:a.x(p.F),y:a.y(p.C),t:`${p.n} : Ca ${fr(p.ca,2)} %, P ${fr(p.ph,2)} %, Ca/P ${fr(p.ca/p.ph)}`})).concat({x:a.x(2.8),y:a.y(3.3),t:'Médiane de 30 pâtées analysées : P 2,8, Ca 3,3, Ca/P 1,3'});
+deco=()=>{fond();hach([[a.x(3.6),a.y(3.6)],[a.x(7),a.y(7)],[a.x(7),a.y(0)],[a.x(3.6),a.y(0)]],'#7a5400',7);ln(a.x(3.6),a.y(3.6),a.x(3.6),a.B,AMB);tag('Ca/P = 2',a.x(4.2)+8,a.y(8.4)+5);tag('Ca/P = 1',a.x(6.9),a.y(6.9)+26,'right');tag('P ≥ 3,6 et Ca/P < 1',a.x(6.9),a.y(1.1),'right',AMB);tag('vigilance rénale',a.x(6.9),a.y(1.1)+18,'right',AMB);
+const X=a.x(2.8),Y=a.y(3.3);ln(a.x(.6),Y,a.x(5.8),Y,WH,2);ln(X,a.y(.3),X,a.y(8.7),WH,2);for(const v of[.6,5.8])ln(a.x(v),Y-6,a.x(v),Y+6,WH,2);for(const v of[.3,8.7])ln(X-6,a.y(v),X+6,a.y(v),WH,2);cx.fillStyle=WH;cx.fillRect(X-6,Y-6,12,12);
+for(const p of PROCHES){const x=a.x(p.F),y=a.y(p.C);cx.fillStyle='#000';cx.strokeStyle=WH;cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y-7);cx.lineTo(x+7,y);cx.lineTo(x,y+7);cx.lineTo(x-7,y);cx.closePath();cx.fill();cx.stroke()}tag('30 pâtées, labo',a.x(5.8),Y+22,'right')};return hide};
 
 const besoin=kg=>75*kg**.67,an=(d,kg)=>besoin(kg)/d.me*d.kg*36.5;
 const cout=()=>{const kg=+$('poids').value,a=rep([1,9.5],[200,1000],[2,4,6,8],[200,400,600,800,1000],'Poids du chat, kg','Coût, € / an');$('o-poids').textContent=fr(kg)+' kg';
@@ -151,7 +170,7 @@ const V={
 energie:['Énergie',()=>({t:'Même énergie, même gras',v:[D.S.me,D.A.me],f:x=>fr(x),u:'kcal métab. / 100 g',n:'1 trait = 1 % de l’énergie',m:energie()})],
 nutriments:['Nutriments',()=>({t:'+10 % de protéines',v:[D.S.pm,D.A.pm],f:x=>fr(x,0),u:'g / 1 000 kcal',n:'1 carré = 1 lot simulé dans les tolérances UE. Lignes : minimums FEDIAF.',m:nutri()})],
 lipides:['Lipides',()=>({t:'Stérilisé n’est pas allégé',v:[D.S.sf,D.A.sf],f:x=>fr(x,0)+' %',u:'de l’énergie = gras',n:'Traits gris : régimes testés, chats stérilisés nourris à volonté ; gain = prise de poids. 1 carré = 1 lot simulé.',m:lipides()})],
-mineraux:['Ca / P',()=>({t:'Calcium et phosphore non publiés',v:null,u:'ratio Ca/P',n:'Hachures : ratio et minimums conseillés, chat adulte peu actif',m:mineraux()})],
+mineraux:['Ca / P',()=>{const m=capMode(),b={v:null,u:'non publié',m:mineraux()};return m==='seuils'?{...b,t:'Reins\u00a0: 1 g de phosphore ajouté',n:'Pleins : effet rénal chez des chats sains. Vides : aucun effet. Ici, « substances minérales » : type et dose non précisés.'}:m==='label'?{...b,t:`Ca/P affiché\u00a0: ${fr($('ca').value/$('ph').value)}`,n:'Taux d’exemple. Cadre : tolérance UE, calcium −0,3 / +0,6 point, phosphore ± 0,3 point.'}:{...b,t:'Pâtées du marché\u00a0: Ca/P de 0,5 à 1,7',n:'Croix : médiane et étendue, 9 sur 30 à Ca/P ≤ 1. Losanges : 5 pâtées proches, taux affichés. Gris : zone FEDIAF.'}}],
 cout:['Coût',()=>{const kg=+$('poids').value;return{t:`+${fr(an(D.S,kg)-an(D.A,kg),0)} € par an`,v:[an(D.S,kg),an(D.A,kg)],f:x=>fr(x,0)+' €',u:'par an',n:'Par kcal : +9 %. Par gramme de protéines : égalité. 1 carré = 1 lot simulé.',m:cout()}}],
 verdict:['Verdict',()=>{if(!W().some(Boolean))return{t:'Aucun critère pondéré',v:null,u:'',n:'',m:(deco=()=>{},hide)};const m=verdict(),s=m.n;return{t:s>130?'Stérilisé souvent devant':s<70?'Adulte souvent devant':'Presque à égalité',v:[s,200-s],f:x=>fr(x,0),u:'duels gagnés / 200',n:'1 carré = 1 duel simulé dans les tolérances UE, Ca/P exclu',m}}]};
 $('nav').innerHTML=Object.entries(V).map(([i,v])=>`<label><input type="radio" name="vue" id="v-${i}" value="${i}">${v[0]}</label>`).join('');
@@ -164,28 +183,29 @@ cx.globalAlpha=still.matches?1:dt**2;deco();cx.globalAlpha=1;
 if(shown?.v)K.forEach((k,i)=>{const z=1-(1-dt)**3,a=shown.from?.[i]??shown.v[i];$('v'+k).textContent=shown.f(a+(shown.v[i]-a)*z)});
 raf=dt<1?requestAnimationFrame(draw):0};
 const show=(quick)=>{const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=px=Math.min(3,devicePixelRatio||1);w=r.width;h=r.height;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
-const s=V[view][1](),same=shown&&shown.view===view;s.view=view;if(same&&shown.v&&s.v)s.from=shown.v;
+spots=[];const s=V[view][1](),same=shown&&shown.view===view;s.view=view;if(same&&shown.v&&s.v)s.from=shown.v;
 for(const p of Q){if(!p.to){p.x=w/2;p.y=h/2}p.fr={x:p.x,y:p.y,r:p.r,l:p.l,w:p.w,o:p.o};p.to=s.m(p)}
 if($('ti').textContent!==s.t)$('ti').textContent=s.t;$('note').textContent=s.n;$('uS').textContent=$('uA').textContent=s.u;if(!s.v)$('vS').textContent=$('vA').textContent='?';
 cv.setAttribute('aria-label',s.v?`${s.t}. Stérilisé : ${s.f(s.v[0])}, Adulte : ${s.f(s.v[1])}, ${s.u}.`:s.t+', aucune valeur pour les deux produits.');
-shown=s;$('k-cout').hidden=view!=='cout';$('k-verdict').hidden=view!=='verdict';$('tip').hidden=true;
+shown=s;$('k-cout').hidden=view!=='cout';$('k-verdict').hidden=view!=='verdict';$('k-mineraux').hidden=view!=='mineraux';$('k-label').hidden=capMode()!=='label';$('tip').hidden=true;
 const now=performance.now();t0=quick||still.matches?now-900:now;cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)};
 const go=(v)=>{view=V[v]?v:'energie';$('v-'+view).checked=true;show()};
 const poids=()=>{C.forEach(([i],j)=>{const a=W(),t=a.reduce((x,y)=>x+y,0);$('o-'+i).textContent=(t?fr(a[j]/t*100,0):0)+' %'})};
 $('nav').addEventListener('change',e=>{go(e.target.value);try{history.replaceState(null,'','#'+view)}catch{}});
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
-$('k-cout').addEventListener('input',()=>show());
+$('k-cout').addEventListener('input',()=>show());$('k-mineraux').addEventListener('input',e=>show(e.target.type==='range'));
 $('pre').addEventListener('change',e=>{C.forEach(([i],j)=>$('w-'+i).value=PR[e.target.value][1][j]);poids();show()});
 $('w').addEventListener('input',()=>{document.querySelectorAll('[name=pre]').forEach(e=>e.checked=false);poids();if(view==='verdict')show();else go('verdict')});
-const tip=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,d=20;for(const p of Q){if(p.o<.3)continue;const ux=Math.cos(p.r),uy=Math.sin(p.r),q=Math.max(-p.l/2,Math.min(p.l/2,(x-p.x)*ux+(y-p.y)*uy)),m=Math.hypot(x-p.x-ux*q,y-p.y-uy*q);if(m<d){d=m;b=p}}const t=$('tip');t.hidden=!b?.to.t;if(b){t.textContent=b.to.t;t.style.left=Math.max(124,Math.min(innerWidth-124,e.clientX))+'px';t.style.top=Math.max(70,e.clientY)+'px'}};
+const tip=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,d=20;for(const p of Q){if(p.o<.3)continue;const ux=Math.cos(p.r),uy=Math.sin(p.r),q=Math.max(-p.l/2,Math.min(p.l/2,(x-p.x)*ux+(y-p.y)*uy)),m=Math.hypot(x-p.x-ux*q,y-p.y-uy*q);if(m<d){d=m;b=p}}for(const p of spots){const m=Math.hypot(x-p.x,y-p.y);if(m<d){d=m;b={to:p}}}const t=$('tip');t.hidden=!b?.to.t;if(b){t.textContent=b.to.t;t.style.left=Math.max(124,Math.min(innerWidth-124,e.clientX))+'px';t.style.top=Math.max(70,e.clientY)+'px'}};
 cv.addEventListener('pointermove',tip);cv.addEventListener('pointerdown',tip);cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')$('tip').hidden=true});addEventListener('scroll',()=>$('tip').hidden=true,{passive:true});
 $('tb').innerHTML=[['Protéines (%)',k=>fr(P[k].p)],['Matières grasses (%)',k=>fr(P[k].f)],['Fibres (%)',k=>fr(P[k].c)],['Cendres (%)',k=>fr(P[k].a)],['Humidité (%)',k=>fr(P[k].w,0)],['Glucides, calculés (%)',k=>fr(D[k].g)],['Calcium, phosphore',()=>'non publiés'],['Énergie brute (kcal/100 g)',k=>fr(D[k].ge)],['Énergie digestible (kcal/100 g)',k=>fr(D[k].de)],['Énergie métabolisable (kcal/100 g)',k=>fr(D[k].me)],['Protéines (g/1 000 kcal)',k=>fr(D[k].pm)],['Lipides (g/1 000 kcal)',k=>fr(D[k].fm)],['Prix (€/kg)',k=>fr(D[k].kg,2)],['Coût (€/1 000 kcal)',k=>fr(D[k].km,2)],['Coût (€/100 g de protéines)',k=>fr(D[k].kp,2)]].map(([n,f])=>`<tr><td>${n}</td><td>${f('S')}</td><td>${f('A')}</td></tr>`).join('');
+$('tc').innerHTML=PROCHES.map(p=>`<tr><td>${p.n}</td><td>${fr(p.ca,2)}</td><td>${fr(p.ph,2)}</td><td>${fr(p.ca/p.ph)}</td></tr>`).join('');
 poids();go(location.hash.slice(1)||'energie');
 let lw=0;const ro=new ResizeObserver(()=>{const r=cv.getBoundingClientRect();if(lw&&(r.width!==w||r.height!==h))show(true);lw=1});ro.observe(cv);
 document.fonts?.ready.then(()=>{if(!raf)raf=requestAnimationFrame(draw)});
-const ids=['poids',...C.map(c=>'w-'+c[0])],hot=self.claude?.hot;
-hot?.snapshot?.(()=>({view,v:ids.map(i=>$(i).value),pre:document.querySelector('[name=pre]:checked')?.id??''}));
-hot?.ready?.(d=>{if(!d?.view)return;ids.forEach((i,j)=>{if(d.v?.[j])$(i).value=d.v[j]});document.querySelectorAll('[name=pre]').forEach(e=>e.checked=e.id===d.pre);poids();go(d.view)});
+const ids=['poids','ca','ph',...C.map(c=>'w-'+c[0])],hot=self.claude?.hot;
+hot?.snapshot?.(()=>({view,cap:document.querySelector('[name=cap]:checked').id,v:ids.map(i=>$(i).value),pre:document.querySelector('[name=pre]:checked')?.id??''}));
+hot?.ready?.(d=>{if(!d?.view)return;ids.forEach((i,j)=>{if(d.v?.[j])$(i).value=d.v[j]});document.querySelectorAll('[name=pre]').forEach(e=>e.checked=e.id===d.pre);if($(d.cap))$(d.cap).checked=true;poids();go(d.view)});
 }
 </script>
 </body>

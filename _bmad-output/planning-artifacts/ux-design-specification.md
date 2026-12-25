@@ -120,3 +120,11 @@ Titres en Unbounded, texte en Instrument Sans. Une seule ambiance sombre pour le
 - **Six graphes :** énergie, plan protéines × gras, lipides et régimes testés, plan Ca × P, coût selon le poids, verdict simulé.
 - **Particule persistante :** 1 carré = 1 lot simulé, suivi d'un graphe à l'autre.
 - **Correction :** les compositions simulées au-delà de 100 % sont écartées.
+
+## 15. Approfondissement Ca/P (25 décembre 2026)
+
+Trois lectures d'un même sujet, sans valeur inventée pour les deux produits :
+
+- **Marché :** 30 pâtées analysées en laboratoire et 5 pâtées proches (taux affichés).
+- **Seuils rénaux :** essais chez des chats sains, selon le phosphore ajouté et le ratio.
+- **Étiquette :** simulateur qui dessine la tolérance légale autour d'un taux affiché.
