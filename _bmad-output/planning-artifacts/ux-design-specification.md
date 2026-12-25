@@ -1,0 +1,93 @@
+---
+stepsCompleted: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+inputDocuments: [index.html, README.md]
+workflow: bmad-create-ux-design (BMAD 6.2.2)
+mode: rédigé d'une traite, sans validation intermédiaire à chaque étape
+---
+
+# Spécification UX : Canaillou Pro comparé
+
+**Date :** 25 décembre 2026
+
+## 1. Compréhension du projet
+
+- **But :** aider à choisir entre deux pâtées presque identiques, sans argument publicitaire.
+- **Public supposé :** une personne qui nourrit un chat stérilisé, souvent sur téléphone. Aucun test utilisateur n'a été mené.
+- **Difficulté :** montrer que l'écart est petit et incertain sans rendre la page inutile.
+- **Demande :** un design futuriste.
+
+## 2. Expérience centrale
+
+- **Action clé :** choisir un nutriment et voir aussitôt les deux produits face à face.
+- **Modèle mental :** « stérilisé » serait plus léger. La première interaction contredit cette idée.
+- **Réussite :** la conclusion est lisible sans toucher à rien ; l'interaction apporte la preuve.
+- **Mécanique :** bouton, fibres éclairées, valeurs mises à jour de part et d'autre.
+
+## 3. Réponse émotionnelle
+
+Curiosité, puis confiance. À éviter : l'alarme, le jargon et la fausse précision.
+
+## 4. Inspiration
+
+Instruments d'optique, imagerie de l'iris, tableaux de bord de véhicules. À éviter : néons sur noir, faux terminaux, chiffres décoratifs, effets de verre.
+
+## 5. Système de design
+
+HTML, CSS et SVG sans bibliothèque. Motif unique : la **fibre**, un trait fin répété dans l'iris, les barres et les jauges.
+
+## 6. Fondations visuelles
+
+| Rôle | Valeur |
+|---|---|
+| Fond | pétrole `#062a30`, zones `#0b363d` |
+| Texte | `#eefaf6`, secondaire `#a9c9c6` |
+| Pro Stérilisé | corail `#ee6352` |
+| Pro Adulte | bleu `#3f97e6` |
+| Commandes | citron `#e9ff70` |
+
+Titres en Unbounded, texte en Instrument Sans. Une seule ambiance sombre pour les deux thèmes. Le citron signale ce qui se manipule, jamais une donnée.
+
+## 7. Directions étudiées
+
+| Direction | Force | Faiblesse |
+|---|---|---|
+| Console de vaisseau | futuriste au premier regard | cliché, chiffres noyés |
+| Hologramme 3D | spectaculaire | lent, longueurs difficiles à comparer |
+| **Iris félin** | lié au sujet, porte les données | forme à expliquer en une phrase |
+
+**Choix : iris félin.** Moitié gauche Stérilisé, moitié droite Adulte, 100 fibres par moitié, 1 % de l'énergie chacune.
+
+## 8. Parcours
+
+1. **Lecture rapide :** titre, œil, recommandation.
+2. **Vérification :** critères, détail du calcul au toucher.
+3. **Mon chat :** poids, besoin, sachets et coût.
+4. **Mes priorités :** pondération, scores, marge d'incertitude.
+
+## 9. Composants
+
+- **Œil :** trois boutons ; valeurs écrites à côté de l'iris.
+- **Barre à fibres :** longueur proportionnelle depuis zéro, valeur toujours écrite.
+- **Marge d'incertitude :** intervalle autour de zéro, point pour l'écart calculé.
+- **Donnée absente :** écrite en toutes lettres, jamais remplacée par une estimation.
+
+## 10. Règles de cohérence
+
+- La couleur suit le produit, jamais le rang.
+- Une couleur est toujours accompagnée d'un nom.
+- Toute modification met à jour le résultat immédiatement.
+- Pas de double axe, pas de jauge sans échelle.
+
+## 11. Responsive et accessibilité
+
+- Une colonne sous 760 px, aucun défilement horizontal à 360 px.
+- Cibles tactiles de 44 px, focus visible, clavier complet.
+- Animations coupées si le système le demande.
+- Contraste visé : WCAG AA. Tableau de données complet en fin de page.
+
+## 12. Critères d'acceptation
+
+- [x] Les chiffres sont identiques à la version précédente.
+- [x] Chaque moitié d'iris compte 100 fibres.
+- [x] Aucune erreur de script, aucun débordement à 360 px.
+- [x] Palette validée pour le daltonisme sur le fond choisi.
