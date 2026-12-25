@@ -110,3 +110,13 @@ Titres en Unbounded, texte en Instrument Sans. Une seule ambiance sombre pour le
 **Corrections de l'audit :** détail affiché au point touché, tolérance du gras incluse, protéines nommées sans promesse d'absorption, cibles de 44 px, contours et traits plus contrastés, contenu principal balisé, textes longs repliés.
 
 **Règles ajoutées :** une phrase d'explication par vue ; les données simulées sont toujours annoncées comme telles.
+
+## 14. Révision « instrument » (25 décembre 2026)
+
+**Retour :** fond vert refusé, rendu pas assez net, texte encore trop long. La technicité doit rester, portée par les graphes.
+
+- **Fond noir pur**, tracés d'un pixel, particules carrées, police Geist. Remplace la palette et les polices de la section 6.
+- **Un titre et une légende par vue.** Unités, axes et seuils sont dans le graphe.
+- **Six graphes :** énergie, plan protéines × gras, lipides et régimes testés, plan Ca × P, coût selon le poids, verdict simulé.
+- **Particule persistante :** 1 carré = 1 lot simulé, suivi d'un graphe à l'autre.
+- **Correction :** les compositions simulées au-delà de 100 % sont écartées.

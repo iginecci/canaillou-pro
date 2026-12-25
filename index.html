@@ -4,96 +4,77 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Canaillou Pro comparé</title>
-<meta name="claude:search" content="Visualisation interactive en français qui compare deux pâtées pour chat, Canaillou Pro Stérilisé et Pro Adulte. Des particules se réorganisent en six vues : gras, protéines, calcium, coût, ration et verdict simulé. Style futuriste sur fond pétrole, comparatif nutritionnel et simulateur.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Unbounded:wght@400;500&display=swap">
+<meta name="claude:search" content="Visualisation interactive technique en français qui compare deux pâtées pour chat, Canaillou Pro Stérilisé et Pro Adulte. Six graphes : énergie, nutriments, lipides, calcium et phosphore, coût, verdict simulé. Style futuriste net, fond noir, particules carrées. Comparatif nutritionnel et simulateur.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <style>
-:root,:root[data-theme]{color-scheme:dark;--bg:#04191d;--ink:#eefaf6;--mut:#a9c9c6;--line:#6b9496;--hot:#e9ff70;--s:#ee6352;--a:#3f97e6}
+:root,:root[data-theme]{color-scheme:dark;--bg:#000;--ink:#fff;--mut:#a6a6ab;--line:#303034;--s:#f2543f;--a:#2f8ef5}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,.v{font-family:Unbounded,"Instrument Sans",sans-serif;font-weight:500;line-height:1.15;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Geist,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2{font-weight:500;letter-spacing:-.035em;line-height:1.05;margin:0;text-wrap:balance}
 p{margin:0}a{color:inherit;text-underline-offset:3px}
-.wrap{padding-inline:max(16px,4vw,50% - 600px)}
+.wrap{padding-inline:max(16px,3vw,50% - 620px)}
 .S{--c:var(--s)}.A{--c:var(--a)}
-.opt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;border:0;padding:0;margin:0}
-.opt label{display:flex;align-items:center;border:1px solid var(--line);border-radius:22px;padding:0 16px;height:44px;cursor:pointer;font-size:15px}
-.opt label:has(:checked){background:var(--hot);border-color:var(--hot);color:#04191d;font-weight:600}
-.opt input{position:absolute;opacity:0;width:1px;height:1px}
-:focus-visible,.opt label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
-input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+fieldset{border:0;padding:0;margin:0}
+.seg{display:flex}.seg label{flex:1 1 auto;display:grid;place-items:center;height:44px;padding:0 4px;cursor:pointer;font-size:15px;color:var(--mut);border-bottom:1px solid var(--line)}
+.seg label:has(:checked){color:var(--ink);box-shadow:inset 0 -3px var(--ink)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+:focus-visible,.seg label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:-2px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#fff}
+@media(max-width:480px){#nav label{font-size:13px;padding:0 2px}}
 </style>
 </head>
 <body>
 <main>
 <style>
-#stage{background:radial-gradient(ellipse at 50% 62%,#0c4a50,#06282e 48%,var(--bg) 78%);padding-block:18px 26px;text-align:center}
-#stage h1{font-size:clamp(25px,4.6vw,52px);min-height:2.3em;display:grid;place-items:center;margin-block:16px 6px}
-.scene{display:grid;grid-template-columns:200px minmax(0,1fr) 200px;align-items:center;gap:0 12px}
-.scene>canvas{width:100%;height:min(56vh,520px);min-height:340px;display:block;touch-action:pan-y}
-.fig .v{font-size:clamp(28px,4vw,50px);white-space:nowrap}
-.fig b{display:block;color:var(--ink)}.fig b::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:8px}
-.fig small{font-size:14px;color:var(--mut)}
-@media(max-width:800px){.scene{grid-template-columns:1fr 1fr}.scene canvas{grid-column:1/-1;grid-row:2;height:350px}#stage h1{min-height:2.3em}}
-#note{color:var(--mut);min-height:3em;max-width:56ch;margin-inline:auto}
-.ctl{max-width:560px;margin:10px auto 0}.ctl[hidden]{display:none}
-.ctl>label{display:flex;justify-content:space-between;font-weight:600}
-#tip{position:fixed;z-index:3;pointer-events:none;background:var(--ink);color:#04191d;font-size:14px;font-weight:600;border-radius:6px;padding:5px 9px;max-width:220px;transform:translate(-50%,-130%)}
-#tip[hidden]{display:none}
+#top{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;justify-content:space-between;padding-block:14px 6px}
+#top h1{font-size:18px;letter-spacing:-.01em}#top p{color:var(--mut);font-size:14px}
+#hd{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 40px;align-items:end;padding-block:18px 8px}
+#ti{font-size:clamp(28px,4.8vw,60px)}
+.fig b{display:block;font-size:14px;font-weight:500}.fig b::before{content:"";display:inline-block;width:10px;height:10px;background:var(--c);margin-right:7px}
+.fig div{font-size:clamp(28px,3.6vw,46px);font-weight:500;letter-spacing:-.04em;line-height:1.1;white-space:nowrap}
+.fig small{font-size:13px;color:var(--mut)}
+@media(max-width:760px){#hd{grid-template-columns:1fr 1fr}#ti{grid-column:1/-1;min-height:1.05em}}
+canvas{display:block;width:100%;height:min(54vh,540px);min-height:330px;touch-action:pan-y;cursor:crosshair}
+#note{font-size:14px;color:var(--mut);padding-block:6px}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;max-width:720px;min-height:44px}.ctl[hidden]{display:none}
+#k-verdict{display:block}#k-verdict[hidden]{display:none}
+#tip{position:fixed;z-index:3;pointer-events:none;background:#fff;color:#000;font-size:13px;font-weight:500;padding:5px 9px;max-width:240px;transform:translate(-50%,-130%)}#tip[hidden]{display:none}
 </style>
-<section id="stage" class="wrap">
-<fieldset class="opt" id="nav" aria-label="Choisir une question"></fieldset>
-<h1 id="ti" aria-live="polite">Stérilisé ne veut pas dire allégé</h1>
-<div class="scene">
-<div class="fig S"><b>Pro Stérilisé</b><div class="v" id="vS">47 %</div><small id="uS"></small></div>
-<canvas id="cv" role="img" aria-label="Origine de l'énergie"></canvas>
-<div class="fig A"><b>Pro Adulte</b><div class="v" id="vA">47 %</div><small id="uA"></small></div>
-</div>
+<section class="wrap">
+<div id="top"><h1>Stérilisé ou Adulte ?</h1><p>2 pâtées pour chat Canaillou Pro, sachets de 85 g</p></div>
+<fieldset class="seg" id="nav" aria-label="Choisir un graphe"></fieldset>
+<div id="hd"><h2 id="ti" aria-live="polite">Même énergie, même gras</h2>
+<div class="fig S"><b>Stérilisé</b><div id="vS">87,0</div><small id="uS"></small></div>
+<div class="fig A"><b>Adulte</b><div id="vA">86,4</div><small id="uA"></small></div></div>
+<canvas id="cv" role="img" aria-label="Graphe"></canvas>
 <p id="note"></p>
-<div class="ctl" id="k-ration" hidden>
-<label for="poids">Poids idéal du chat <output id="o-poids"></output></label>
-<input type="range" id="poids" min="2.5" max="8" step="0.1" value="4">
-<fieldset class="opt" aria-label="Activité"><label><input type="radio" name="act" id="act52" value="52">Très calme</label><label><input type="radio" name="act" id="act75" value="75" checked>Stérilisé</label><label><input type="radio" name="act" id="act100" value="100">Actif</label></fieldset>
-</div>
-<div class="ctl" id="k-verdict" hidden><fieldset class="opt" id="pre" aria-label="Priorité"></fieldset></div>
+<div class="ctl" id="k-cout" hidden><label for="poids">Poids du chat</label><input type="range" id="poids" min="2.5" max="8" step="0.1" value="4"><output id="o-poids"></output></div>
+<div class="ctl" id="k-verdict" hidden><fieldset class="seg" id="pre" aria-label="Pondération"></fieldset></div>
 </section>
 <div id="tip" hidden></div>
-
 <style>
-.rec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#1d5057}
-.rec div{background:var(--bg);padding:26px max(16px,2vw)}
-.rec h2{font-size:clamp(18px,2vw,24px);margin-top:4px}
-.rec p{color:var(--mut)}
-@media(max-width:700px){.rec{grid-template-columns:minmax(0,1fr)}.rec div{padding-block:18px}}
+.rec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);margin-top:16px}
+.rec div{padding:16px 0}.rec div+div{border-left:1px solid var(--line);padding-left:20px}.rec p{font-size:14px;color:var(--mut)}.rec h2{font-size:clamp(17px,2vw,26px);margin-top:3px}
+@media(max-width:760px){.rec{grid-template-columns:minmax(0,1fr)}.rec div,.rec div+div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-left:0}.rec div+div{border-top:1px solid var(--line)}.rec h2{margin:0;text-align:right}}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:500}
+summary::after{content:"+";margin-left:auto;font-size:22px}details[open]>summary::after{content:"−"}details>*:not(summary){margin-bottom:22px}
+table{width:100%;max-width:760px;border-collapse:collapse}th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+ul{padding-left:18px;max-width:80ch}li{margin-bottom:6px}.sm{font-size:14px}
+#w{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2px 40px}#w label{display:flex;justify-content:space-between}
 </style>
-<section class="rec" aria-label="Recommandation">
-<div><p>Chat stérilisé</p><h2>Pro Stérilisé, de peu</h2><p>Plus de protéines par calorie.</p></div>
-<div><p>Petit budget</p><h2>Pro Adulte</h2><p>Autant d'énergie, 9 % moins cher.</p></div>
-<div><p>Souci rénal ou urinaire</p><h2>Vétérinaire d'abord</h2><p>Calcium et phosphore ne sont pas publiés.</p></div>
-</section>
-
-<style>
-details{border-top:1px solid #1d5057}summary{cursor:pointer;min-height:56px;display:flex;align-items:center;font-weight:600}
-summary::after{content:"+";margin-left:auto;font-size:24px}details[open]>summary::after{content:"−"}
-details>*:not(summary){margin-bottom:24px}
-table{width:100%;max-width:760px;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{text-align:right;padding:8px 6px;border-bottom:1px solid #1d5057}th:first-child,td:first-child{text-align:left}
-ul{padding-left:20px;max-width:75ch}li{margin-bottom:8px}.sm{font-size:14px}
-#w{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 40px}#w label{display:flex;justify-content:space-between}
-</style>
-<section class="wrap" style="padding-bottom:40px">
-<details><summary>Régler les priorités du verdict</summary><div id="w"></div></details>
-<details><summary>Toutes les données</summary><table><thead><tr><th>Valeur</th><th>Stérilisé</th><th>Adulte</th></tr></thead><tbody id="tb"></tbody></table></details>
-<details><summary>Méthode et limites</summary><ul>
-<li><b>Produits :</b> sachets en sauce 4 × 85 g. Les croquettes ne sont pas concernées.</li>
-<li><b>Taux :</b> extraits de la base Wouafmiaou (2025 pour Stérilisé, 2023 pour Adulte), car Intermarché ne les affiche pas. À vérifier au dos du sachet.</li>
-<li><b>Prix :</b> 1,84 € et 1,67 € le 25 décembre 2026, Hyper Paris 13e.</li>
-<li><b>Énergie :</b> équation NRC 2006 reprise par la FEDIAF. Origine de l'énergie : coefficients 3,5 / 8,5 / 3,5 kcal/g.</li>
-<li><b>Biodisponibilité :</b> non publiée. Le Stérilisé ajoute de la méthionine et ne liste pas de céréales, simple indice.</li>
-<li><b>Lipides sanguins :</b> les petites études sur la stérilisation divergent, et je n'en ai trouvé aucune sur ces produits. Le risque le mieux établi est la prise de poids, surtout avec une nourriture grasse à volonté.</li>
-<li><b>Verdict simulé :</b> 200 paires de lots tirées au hasard, de façon uniforme, dans les tolérances de l'Union européenne : ± 2 points sur les protéines, −2 à +4 sur le gras. La vraie répartition est inconnue. À chaque tirage, le meilleur produit vaut 100 par critère, l'autre reçoit une note proportionnelle.</li>
-<li><b>Ration :</b> estimation. Demandez l'avis d'un vétérinaire avant de faire maigrir un chat.</li>
-</ul></details>
-<details><summary>Sources</summary><ul class="sm">
+<section class="wrap" style="padding-bottom:36px">
+<div class="rec" aria-label="Recommandation"><div><p>Chat stérilisé</p><h2>Stérilisé, de peu</h2></div><div><p>Petit budget</p><h2>Adulte</h2></div><div><p>Reins, calculs urinaires</p><h2>Avis vétérinaire</h2></div></div>
+<details><summary>Pondération</summary><div id="w"></div></details>
+<details><summary>Données</summary><table><thead><tr><th>Valeur</th><th>Stérilisé</th><th>Adulte</th></tr></thead><tbody id="tb"></tbody></table></details>
+<details><summary>Méthode et sources</summary><ul class="sm">
+<li>Taux : base Wouafmiaou (2025 et 2023), à vérifier sur le sachet.</li>
+<li>Prix : 1,84 € et 1,67 € les 4 sachets, 25 décembre 2026, Hyper Paris 13e.</li>
+<li>Énergie métabolisable : équation NRC 2006. Besoin : 75 kcal × poids^0,67 (FEDIAF, chat stérilisé).</li>
+<li>Lots simulés : 200 par produit, tirage uniforme dans les tolérances UE (protéines ± 2 points, gras −2 à +4). Compositions dépassant 100 % écartées. Répartition réelle inconnue.</li>
+<li>Score : 100 au meilleur sur chaque critère, l'autre au prorata. Ca/P exclu, faute de données.</li>
+<li>Biodisponibilité non publiée. Méthionine ajoutée et aucune céréale listée dans le Stérilisé seulement.</li>
+<li>Lipides sanguins : aucune étude trouvée sur ces produits.</li>
+</ul><ul class="sm">
 <li><a href="https://www.intermarche.com/produit/eminces-sauce-pro-sterilise-poulet-b%C5%93uf-legumes-pour-chats/3250392777050">Intermarché, Pro Stérilisé</a> et <a href="https://www.intermarche.com/produit/pro-adulte-effiles-en-sauce-poulet-ou-b%C5%93uf-legumes-pour-chat/3250391539130">Pro Adulte</a> : recettes et prix</li>
 <li><a href="https://www.wouafmiaou.com/canaillou-pro-sterilise-eminces-en-sauce-poulet-haricots-verts-et-boeuf-carottes-4319.html">Wouafmiaou, Pro Stérilisé</a> et <a href="https://www.wouafmiaou.com/canaillou-pro-adulte-effiles-en-sauce-poulet-legumes-et-boeuf-legumes-3447.html">Pro Adulte</a> : taux déclarés</li>
 <li><a href="https://europeanpetfood.org/wp-content/uploads/2025/09/FEDIAF-Nutritional-Guidelines_2025-ONLINE.pdf">FEDIAF 2025</a> : besoins, ratio Ca/P, équation énergétique</li>
@@ -101,7 +82,7 @@ ul{padding-left:20px;max-width:75ch}li{margin-bottom:8px}.sm{font-size:14px}
 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4473177/">Essai sur l'humidité de l'aliment</a>, 69 chats stérilisés, 8 semaines</li>
 <li><a href="https://dx.doi.org/10.2460/ajvr.2004.65.1708">Gras, énergie et stérilisation</a>, 24 chats (résumé)</li>
 <li><a href="https://jn.nutrition.org/article/S0022-3166(22)15957-2/fulltext">Prise de poids après castration</a> (résumé) : triglycérides inchangés ; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5549355/">profils lipidiques avant et après stérilisation</a>, 12 chats sains : variations selon le sexe</li>
-</ul></details>
+<li><a href="https://www.cambridge.org/core/journals/british-journal-of-nutrition/article/gonadectomy-and-high-dietary-fat-but-not-high-dietary-carbohydrate-induce-gains-in-body-weight-and-fat-of-domestic-cats/BBC3F271F5BECB9B68B44EAEB9BBBD03">Backus et al.</a> et <a href="https://www.cambridge.org/core/journals/british-journal-of-nutrition/article/effects-of-two-commercially-available-feline-diets-on-glucose-and-insulin-concentrations-insulin-sensitivity-and-energetic-efficiency-of-weight-gain/C661C01D0576513D6036FC06165A2076">synthèse des régimes testés</a> : 9, 25, 44 et 64 % de gras</li></ul></details>
 </section>
 </main>
 <script>
@@ -109,7 +90,7 @@ ul{padding-left:20px;max-width:75ch}li{margin-bottom:8px}.sm{font-size:14px}
 const $=i=>document.getElementById(i),fr=(n,d=1)=>n.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const P={S:{n:'Stérilisé',p:10,f:4.5,c:.7,a:2.5,w:80,e:1.84},A:{n:'Adulte',p:9,f:4.5,c:.7,a:2.5,w:80,e:1.67}},K=['S','A'];
 const calc=(x,p=x.p,f=x.f)=>{const g=100-p-f-x.c-x.a-x.w,ge=5.7*p+9.4*f+4.1*(g+x.c),dig=87.9-.88*x.c/(100-x.w)*100,me=ge*dig/100-.77*p,at=3.5*p+8.5*f+3.5*g,kg=x.e/.34;
-return{g,me,kg,pm:p/me*1000,fm:f/me*1000,km:kg/me*100,kp:kg/p,sp:3.5*p/at*100,sf:8.5*f/at*100,sg:3.5*g/at*100}};
+return{p,f,ge,de:ge*dig/100,g,me,kg,pm:p/me*1000,fm:f/me*1000,km:kg/me*100,kp:kg/p,sp:3.5*p/at*100,sf:8.5*f/at*100,sg:3.5*g/at*100}};
 const D={S:calc(P.S),A:calc(P.A)};
 
 /* Verdict : notes et tirages reproductibles */
@@ -117,73 +98,94 @@ const C=[['prot','Protéines par calorie'],['ener','Faible densité énergétiqu
 const PR=[['Équilibré',[25,15,20,20]],['Chat stérilisé',[35,15,20,10]],['Budget',[15,10,15,45]]];
 const gap=(s,a,w)=>{const r=[[s.pm,a.pm,1],[s.me,a.me,0],[s.fm,a.fm,0],[s.km,a.km,0]];let t=0,q=0;r.forEach(([x,y,up],i)=>{const b=up?Math.max(x,y):Math.min(x,y);q+=w[i]*(up?(x-y)/b:b/x-b/y)*100;t+=w[i]});return t?q/t:0};
 let sd=7;const rnd=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const LOTS=Array.from({length:200},()=>K.map(k=>calc(P[k],P[k].p-2+4*rnd(),P[k].f-2+6*rnd())));
+const tire=k=>{for(;;){const L=calc(P[k],P[k].p-2+4*rnd(),P[k].f-2+6*rnd());if(L.g>=0)return L}};/* écarte les compositions au-delà de 100 % */
+const LOTS=Array.from({length:200},()=>K.map(tire));
 $('w').innerHTML=C.map(([i,n],j)=>`<div><label for="w-${i}">${n}<output id="o-${i}"></output></label><input type="range" id="w-${i}" min="0" max="50" step="5" value="${PR[0][1][j]}"></div>`).join('');
 $('pre').innerHTML=PR.map((p,i)=>`<label><input type="radio" name="pre" id="pre${i}" value="${i}" ${i?'':'checked'}>${p[0]}</label>`).join('');
 const W=()=>C.map(c=>+$('w-'+c[0]).value);
 
-/* Particules : 240 par produit, chacune un trait qui peut se réduire à un point */
-const cv=$('cv'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)');
-const css=getComputedStyle(document.documentElement),col={S:css.getPropertyValue('--s').trim(),A:css.getPropertyValue('--a').trim()};
-const Q=K.flatMap(k=>Array.from({length:240},(_,i)=>({k,i,x:0,y:0,r:0,l:0,w:0,o:0,s:(i*37%100)/100})));
-let w=0,h=0,deco=()=>{},view='gras',t0=0,raf=0,fade=1;
-const txt=(s,x,y,al='center',z=14,c='#eefaf6',f='600')=>{cx.font=`${f} ${z}px "Instrument Sans",sans-serif`;cx.textAlign=al;cx.fillStyle=c;cx.fillText(s,x,y)};
-const hide=p=>({x:p.x,y:p.y,r:p.r,l:0,w:p.w,o:0,t:''});
-/* Grille de points comparables : même échelle des deux côtés */
-const grid=(n,unit,lines)=>{const top=Math.max(n.S,n.A),mob=w<520,cols=mob?10:12,rows=Math.ceil(top/cols),gx=mob?10:28,c=Math.min((w/2-gx-7)/cols,(h-46)/rows),x0=k=>k==='S'?w/2-gx-c*cols:w/2+gx,y0=h-14;
-deco=()=>{if(!lines)return;const y=y0-lines.v/cols*c;cx.strokeStyle='#eefaf6';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(x0('S')-6,y);cx.lineTo(x0('A')+c*cols+6,y);cx.stroke();cx.font='600 14px "Instrument Sans"';const m=cx.measureText(lines.t).width/2+8;cx.fillStyle='#062a30';cx.fillRect(w/2-m,y-12,m*2,24);txt(lines.t,w/2,y+5)};
-return p=>{const m=n[p.k];if(p.i>=Math.ceil(m-.001))return hide(p);const part=Math.min(1,m-p.i);return{x:x0(p.k)+(p.i%cols+.5)*c,y:y0-(Math.floor(p.i/cols)+.5)*c,r:0,l:0,w:c*.72*Math.sqrt(part),o:1,t:unit(p.k)}}};
-const iris=()=>{const R=Math.min(w/2-66,h/2-42),r0=R*.5,N=['Protéines','Gras','Glucides'],cut={},mid=[];for(const k of K){const a=Math.round(D[k].sp),b=a+Math.round(D[k].sf);cut[k]=[a,b];[[0,a],[a,b],[b,100]].forEach(([u,v],j)=>{const q=(u+v)/200*Math.PI*.96+.063,s=k==='S'?-1:1;mid.push(j===2?[w/2+s*40,h/2+R+16,s,N[j],v-u,j]:[w/2+s*Math.sin(q)*(R+12),h/2-Math.cos(q)*(R+12),s,N[j],v-u,j])})}
-deco=()=>{const pu=still.matches?1:.35+.65*fade;cx.fillStyle='#010b0d';cx.beginPath();cx.ellipse(w/2,h/2,r0*.4*pu,r0*.84,0,0,7);cx.fill();
-for(const[x,y,s,n,v,j]of mid){const al=j===2?'center':s<0?'right':'left',f=j===1;txt(v+' %',x,y,al,f?22:17);txt(n,x,y+17,al,14,'#a9c9c6','400')}};
-return p=>{if(p.i>=100)return hide(p);const q=(p.i+.5)*Math.PI/100*.96+.063,s=p.k==='S'?-1:1,j=p.i<cut[p.k][0]?0:p.i<cut[p.k][1]?1:2,L=j===1?R-r0:(R-r0)*.72,m=r0+L/2;return{x:w/2+s*Math.sin(q)*m,y:h/2-Math.cos(q)*m,r:Math.atan2(-Math.cos(q),s*Math.sin(q)),l:L,w:Math.max(2,R*.021),o:j===1?1:.55,t:`${P[p.k].n} : ${N[j].toLowerCase()}, ${[cut[p.k][0],cut[p.k][1]-cut[p.k][0],100-cut[p.k][1]][j]} %`}}};
-const vide=()=>{deco=()=>{txt('?',w/2,h/2+34,'center',110,'#eefaf6','400')};return p=>{const q=p.i*2.39996+(p.k==='A'?1.2:0),m=Math.sqrt((p.i+18)/260)*Math.min(w,h*1.5)/2;return p.i<120?{x:w/2+Math.cos(q)*m*1.15,y:h/2+Math.sin(q)*m*.62,r:q,l:0,w:4,o:.6,t:'Donnée non publiée'}:hide(p)}};
-const verdict=()=>{const we=W(),gs=LOTS.map(([s,a])=>gap(s,a,we)).sort((x,y)=>x-y),B=w<520?22:32,M=Math.max(5,Math.ceil(Math.max(-gs[0],gs[199])/5)*5),cnt=Array(B).fill(0),pos={S:[],A:[]};
-gs.forEach(g=>{const b=Math.min(B-1,Math.floor((g+M)/(2*M)*B));pos[g>=0?'S':'A'].push([b,cnt[b]++,g])});
-const c=Math.min((w-16)/B,(h-64)/Math.max(...cnt)),cw=(w-16)/B,y0=h-34,X=v=>w/2+v/M*(w-16)/2*-1,g0=gap(D.S,D.A,we);
-deco=()=>{cx.strokeStyle='#6b9496';cx.lineWidth=1;cx.beginPath();cx.moveTo(8,y0+3);cx.lineTo(w-8,y0+3);cx.moveTo(w/2,8);cx.lineTo(w/2,y0+8);cx.stroke();txt(`${M} points`,8,h-10,'left',14,'#a9c9c6','400');txt(`${M} points`,w-8,h-10,'right',14,'#a9c9c6','400');txt('égalité',w/2,h-10,'center',14)};
-const r=p=>{const q=pos[p.k][p.i];if(!q)return hide(p);return{x:w-8-(q[0]+.5)*cw,y:y0-(q[1]+.5)*c,r:0,l:0,w:Math.min(c,cw)*.8,o:1,t:`Lot simulé : ${P[p.k].n} devant de ${fr(Math.abs(q[2]))} points`}};r.n=pos.S.length;r.g0=g0;return r};
+/* 200 lots par produit : la même particule garde son lot d'un graphe à l'autre */
+const cv=$('cv'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)'),col={S:'#f2543f',A:'#2f8ef5'};
+const Q=K.flatMap((k,j)=>Array.from({length:200},(_,i)=>({k,i,L:LOTS[i][j],x:0,y:0,r:0,l:0,w:0,o:0,s:(i*37%100)/100})));
+let w=0,h=0,deco=()=>{},view='energie',t0=0,raf=0,fade=1;
+const MU='#a6a6ab',WH='#fff',txt=(s,x,y,al='center',c=WH,z=13,f=500)=>{cx.font=`${f} ${z}px Geist,system-ui,sans-serif`;cx.textAlign=al;cx.fillStyle=c;cx.fillText(s,x,y)};
+const ln=(x,y,X,Y,c='#303034',q=1)=>{cx.strokeStyle=c;cx.lineWidth=q;cx.beginPath();cx.moveTo(x,y);cx.lineTo(X,Y);cx.stroke()};
+const hide=p=>({x:p.x,y:p.y,r:p.r,l:0,w:0,o:0,t:''}),dot=(x,y,z,t,o=1)=>({x,y,r:0,l:z,w:z,o,t});
+const lot=p=>`${P[p.k].n}, lot simulé : `;
+/* Repère : domaines et graduations réels */
+const rep=(X,Y,xt,yt,xl,yl)=>{const L=44,R=w-16,T=26,B=h-44,x=v=>L+(v-X[0])/(X[1]-X[0])*(R-L),y=v=>B-(v-Y[0])/(Y[1]-Y[0])*(B-T);
+return{L,R,T,B,x,y,ax:()=>{for(const v of yt){ln(L,Math.round(y(v))+.5,R,Math.round(y(v))+.5,'#222226');txt(fr(v,0),L-8,y(v)+4,'right',MU)}for(const v of xt){ln(Math.round(x(v))+.5,B,Math.round(x(v))+.5,B+5,MU);txt(fr(v,0),x(v),B+19,'center',MU)}ln(L,B+.5,R,B+.5,MU);txt(xl,R,h-8,'right');txt(yl,4,14,'left')}}};
+const mire=(x,y,k,s,al,dy=-12)=>{cx.fillStyle='#000';cx.fillRect(x-7,y-7,14,14);cx.strokeStyle=WH;cx.lineWidth=2;cx.strokeRect(x-6,y-6,12,12);cx.fillStyle=col[k];cx.fillRect(x-3,y-3,6,6);if(s){cx.font='600 13px Geist,system-ui,sans-serif';const m=cx.measureText(s).width,X=al==='right'?x-12-m:x+12;cx.fillStyle='#000c';cx.fillRect(X-3,y+dy-12,m+6,17);txt(s,X,y+dy+1,'left',WH,13,600)}};
 
-const ration=()=>{const kg=+$('poids').value,act=+document.querySelector('[name=act]:checked').value,need=act*kg**.67,o={need};$('o-poids').textContent=fr(kg)+' kg';for(const k of K){const g=need/D[k].me*100;o[k]={g,s:g/85,an:g/1000*D[k].kg*365}}return o};
+const energie=()=>{const R=Math.min(w/2-66,h/2-34),r0=R*.5,N=['Protéines','Gras','Glucides'],cut={},mid=[];for(const k of K){const a=Math.round(D[k].sp),b=a+Math.round(D[k].sf);cut[k]=[a,b];[[0,a],[a,b],[b,100]].forEach(([u,v],j)=>{const q=(u+v)/200*Math.PI*.97+.047,s=k==='S'?-1:1;mid.push(j===2?[w/2+s*36,h/2+R+14,s,N[j],v-u,j]:[w/2+s*Math.sin(q)*(R+12),h/2-Math.cos(q)*(R+12),s,N[j],v-u,j])})}
+deco=()=>{const pu=still.matches?1:.2+.8*fade;cx.strokeStyle='#4a4a50';cx.lineWidth=1;cx.beginPath();cx.arc(w/2,h/2,r0-5,0,7);cx.stroke();cx.fillStyle=WH;cx.beginPath();cx.ellipse(w/2,h/2,r0*.16*pu,r0*.8,0,0,7);cx.fill();for(const[x,y,s,n,v,j]of mid){const al=j===2?'center':s<0?'right':'left';txt(v+' %',x,y,al,WH,j===1?22:16,600);txt(n,x,y+15,al,MU)}};
+return p=>{if(p.i>=100)return hide(p);const q=(p.i+.5)*Math.PI/100*.97+.047,s=p.k==='S'?-1:1,j=p.i<cut[p.k][0]?0:p.i<cut[p.k][1]?1:2,L=(R-r0)*[.72,1,.72][j],m=r0+L/2;return{x:w/2+s*Math.sin(q)*m,y:h/2-Math.cos(q)*m,r:Math.atan2(-Math.cos(q),s*Math.sin(q)),l:L,w:Math.max(1.4,R*.0165),o:j===1?1:.6,t:`${P[p.k].n} : ${N[j].toLowerCase()}, ${[cut[p.k][0],cut[p.k][1]-cut[p.k][0],100-cut[p.k][1]][j]} % de l’énergie`}}};
+
+const nutri=()=>{const a=rep([60,160],[10,90],[60,80,100,120,140,160],[20,40,60,80],'Protéines, g / 1 000 kcal','Gras, g / 1 000 kcal');
+deco=()=>{a.ax();const x=a.x(83.3),y=a.y(22.5);cx.setLineDash([]);ln(x,a.T,x,a.B,WH);ln(a.L,y,a.R,y,WH);txt('min. 83,3',x+6,a.B-8,'left');txt('min. 22,5',a.R,y-6,'right');mire(a.x(D.A.pm),a.y(D.A.fm),'A','Adulte 104 / 52','right',26);mire(a.x(D.S.pm),a.y(D.S.fm),'S','Stérilisé 115 / 52','left',-12)};
+return p=>dot(a.x(p.L.pm),a.y(p.L.fm),w<520?4:5,lot(p)+`${fr(p.L.pm,0)} g de protéines, ${fr(p.L.fm,0)} g de gras / 1 000 kcal`,.75)};
+
+const lipides=()=>{const X=[0,80],L=10,R=w-10,x=v=>L+(v-X[0])/(X[1]-X[0])*(R-L),y=h*.53,B=80,c=(R-L)/B,seen={S:{},A:{}},z=Math.max(2.5,Math.floor(c*.8)),pas=Math.min(c,(h*.4-34)/16);
+const pos=Q.map(p=>{const b=Math.floor(p.L.sf),n=seen[p.k][b]=(seen[p.k][b]??-1)+1;return[b,n]});
+deco=()=>{for(const[u,v,s]of[[9,25,'gain −'],[44,64,'gain +']]){ln(x(u),h-24.5,x(v),h-24.5,WH);txt(s,(x(u)+x(v))/2,h-7,'center',WH,14,600)}for(const v of[9,25,44,64]){ln(x(v),y-h*.4,x(v),h-52,'#7a7a80');txt(v+' %',x(v),h-36,'center',WH,14,600)}ln(L,y,R,y,WH);txt('Stérilisé',L,y-10,'left');txt('Adulte',L,y+20,'left');mire(x(D.S.sf),y,'S','','');ln(x(D.S.sf),y-h*.4,x(D.S.sf),y-7,WH,2);txt('47 %',x(D.S.sf)+8,y-h*.4+8,'left',WH,16,600)};
+return p=>{const[b,n]=pos[Q.indexOf(p)],s=p.k==='S'?-1:1;return dot(x(b+.5),y+s*(12+n*pas),Math.min(z,pas*.8),lot(p)+`${fr(p.L.sf)} % de l’énergie vient du gras`,.9)}};
+
+const mineraux=()=>{const a=rep([0,3],[0,6],[0,1,2,3],[0,2,4,6],'Phosphore, g / 1 000 kcal','Calcium, g / 1 000 kcal');
+deco=()=>{cx.save();cx.beginPath();cx.moveTo(a.x(.85),a.y(1.7));cx.lineTo(a.x(3),a.y(6));cx.lineTo(a.x(3),a.y(3));cx.lineTo(a.x(1.33),a.y(1.33));cx.lineTo(a.x(.85),a.y(1.33));cx.closePath();cx.fillStyle='#1c1c20';cx.fill();cx.clip();for(let i=-h;i<w+h;i+=9)ln(i,h,i+h,0,'#55555c');cx.restore();a.ax();ln(a.x(0),a.y(0),a.x(3),a.y(6),WH);ln(a.x(0),a.y(0),a.x(3),a.y(3),WH);
+const tag=(s,x,y,al,z=13)=>{cx.font=`600 ${z}px Geist,system-ui,sans-serif`;const m=cx.measureText(s).width,X=al==='right'?x-m:x;cx.fillStyle='#000';cx.fillRect(X-5,y-z-2,m+10,z+9);txt(s,X,y,'left',WH,z,600)};
+tag('Ca/P = 2',a.x(2.2),a.y(4.4)-12,'right');tag('Ca/P = 1',a.x(2.95),a.y(2.95)+24,'right');tag('Zone FEDIAF',a.x(2.05),a.y(3.05),'left');txt('Stérilisé : aucune valeur',a.L+12,a.T+20,'left',col.S,14,600);txt('Adulte : aucune valeur',a.L+12,a.T+40,'left',col.A,14,600)};return hide};
+
+const besoin=kg=>75*kg**.67,an=(d,kg)=>besoin(kg)/d.me*d.kg*36.5;
+const cout=()=>{const kg=+$('poids').value,a=rep([1,9.5],[200,1000],[2,4,6,8],[200,400,600,800,1000],'Poids du chat, kg','Coût, € / an');$('o-poids').textContent=fr(kg)+' kg';
+const xx=a.x(kg),seen={S:{},A:{}},H=8,pos=Q.map(p=>{const b=Math.floor(an(p.L,kg)/H),n=seen[p.k][b]=(seen[p.k][b]??-1)+1;return[b,n]}),mx=Math.max(...pos.map(q=>q[1]))+1,pas=Math.min(5,(a.x(2)-a.x(1)+a.x(1.5)-a.x(1)-12)/mx),z=Math.max(1.5,pas*.75);
+deco=()=>{a.ax();ln(xx,a.T,xx,a.B,MU);for(const k of K){cx.strokeStyle=col[k];cx.lineWidth=2;cx.beginPath();for(let v=2.5;v<=8.01;v+=.1)cx.lineTo(a.x(v),a.y(an(D[k],v)));cx.stroke()}for(const k of['A','S'])mire(xx,a.y(an(D[k],kg)),k,'','');};
+return p=>{const[b,n]=pos[Q.indexOf(p)],s=p.k==='S'?-1:1;return dot(xx+s*(11+n*pas),a.y((b+.5)*H),z,lot(p)+`${fr(an(p.L,kg),0)} € / an`,.8)}};
+
+const verdict=()=>{const we=W(),gs=LOTS.map(([s,a],i)=>[gap(s,a,we),i]).sort((x,y)=>x[0]-y[0]),B=w<520?26:40,M=Math.max(5,Math.ceil(Math.max(-gs[0][0],gs[199][0])/5)*5),cnt=Array(B).fill(0),pos={};let n=0;
+gs.forEach(([g,i])=>{const b=Math.min(B-1,Math.floor((M-g)/(2*M)*B));if(g>=0)n++;pos[i]=[b,cnt[b]++,g]});
+const cw=(w-20)/B,c=Math.min(cw,(h-70)/Math.max(...cnt)),z=Math.max(2,Math.floor(c*.84)),y0=h-44,x=g=>10+(M-g)/(2*M)*(w-20),g0=gap(D.S,D.A,we);
+deco=()=>{ln(10,y0+.5,w-10,y0+.5,MU);const st=M>20?10:M>10?5:M>5?2.5:1;for(let v=-Math.floor(M/st)*st;v<=M+.01;v+=st){ln(x(v),y0,x(v),y0+5,MU);txt(fr(Math.abs(v),st%1?1:0),x(v),y0+19,'center',MU)}ln(x(0),14,x(0),y0,WH);txt('Stérilisé devant',10,h-6,'left',col.S,13,600);txt('écart, points',w/2,h-6,'center',MU);txt('Adulte devant',w-10,h-6,'right',col.A,13,600);const s='étiquette',X=x(g0),d=g0>=0?-1:1;ln(X,30,X,y0,'#d0d0d4');cx.fillStyle=WH;cx.beginPath();cx.moveTo(X-5,24);cx.lineTo(X+5,24);cx.lineTo(X,32);cx.fill();txt(s,X+d*10,30,d<0?'right':'left')};
+const r=p=>{const q=pos[p.i],me=(q[2]>=0?'S':'A')===p.k;return me?dot(10+(q[0]+.5)*cw,y0-(q[1]+.5)*c-1,z,`Duel simulé : ${P[p.k].n} +${fr(Math.abs(q[2]))} points`):hide(p)};r.n=n;r.g0=g0;return r};
+
 const V={
-gras:['Gras',()=>({t:'Stérilisé ne veut pas dire allégé',v:[D.S.sf,D.A.sf],f:x=>fr(x,0)+' %',u:'de l’énergie vient du gras',n:'1 trait = 1 % de l’énergie. Effet sur les lipides sanguins : aucune étude trouvée sur ces pâtées.',m:iris()})],
-proteines:['Protéines',()=>({t:'Un peu plus de protéines',v:[D.S.pm,D.A.pm],f:x=>fr(x,0)+' g',u:'pour 1 000 kcal',n:'1 point = 1 g déclaré. L’absorption réelle n’est pas publiée.',m:grid({S:D.S.pm,A:D.A.pm},k=>`${P[k].n} : ${fr(D[k].pm)} g de protéines pour 1 000 kcal`,{v:83.3,t:'minimum 83 g'})})],
-calcium:['Calcium',()=>({t:'Calcium et phosphore inconnus',v:null,u:'ratio non publié',n:'Repère conseillé : entre 1 et 2 fois plus de calcium que de phosphore. À demander au fabricant.',m:vide()})],
-cout:['Coût',()=>({t:`Nourrir coûte ${fr((D.S.km/D.A.km-1)*100,0)} % de plus`,v:[D.S.km,D.A.km],f:x=>fr(x,2)+' €',u:'pour 1 000 kcal',n:'1 point = 5 centimes. À quantité de protéines égale, le prix est quasi identique.',m:grid({S:D.S.km/.05,A:D.A.km/.05},k=>`${P[k].n} : ${fr(D[k].km,2)} € pour 1 000 kcal`)})],
-ration:['Mon chat',()=>{const r=ration();return{t:`${fr(r.S.an-r.A.an,0)} € d’écart par an`,v:[r.S.s,r.A.s],f:x=>fr(x),u:'sachets par jour',n:`1 point = 2 g par jour, si c’est sa seule nourriture. Besoin : ${fr(r.need,0)} kcal. Par an : ${fr(r.S.an,0)} € contre ${fr(r.A.an,0)} €.`,m:grid({S:r.S.g/2,A:r.A.g/2},k=>`${P[k].n} : ${fr(r[k].g,0)} g par jour`)}}],
-verdict:['Verdict',()=>{const m=verdict(),s=m.n;if(!W().some(Boolean))return{t:'Aucune priorité choisie',v:null,u:'',n:'Donnez du poids à au moins un critère.',m:hide};return{t:s>130?'Stérilisé souvent devant':s<70?'Adulte souvent devant':'Presque à pile ou face',v:[s,200-s],f:x=>fr(x,0),u:'victoires sur 200',n:`1 point = 1 comparaison simulée dans les tolérances légales. À l’étiquette : ${P[m.g0>=0?'S':'A'].n} devant de ${fr(Math.abs(m.g0))} point${Math.abs(m.g0)>=2?'s':''}. Calcium et phosphore exclus.`,m}}]};
+energie:['Énergie',()=>({t:'Même énergie, même gras',v:[D.S.me,D.A.me],f:x=>fr(x),u:'kcal métab. / 100 g',n:'1 trait = 1 % de l’énergie',m:energie()})],
+nutriments:['Nutriments',()=>({t:'+10 % de protéines',v:[D.S.pm,D.A.pm],f:x=>fr(x,0),u:'g / 1 000 kcal',n:'1 carré = 1 lot simulé dans les tolérances UE. Lignes : minimums FEDIAF.',m:nutri()})],
+lipides:['Lipides',()=>({t:'Stérilisé n’est pas allégé',v:[D.S.sf,D.A.sf],f:x=>fr(x,0)+' %',u:'de l’énergie = gras',n:'Traits gris : régimes testés, chats stérilisés nourris à volonté ; gain = prise de poids. 1 carré = 1 lot simulé.',m:lipides()})],
+mineraux:['Ca / P',()=>({t:'Calcium et phosphore non publiés',v:null,u:'ratio Ca/P',n:'Hachures : ratio et minimums conseillés, chat adulte peu actif',m:mineraux()})],
+cout:['Coût',()=>{const kg=+$('poids').value;return{t:`+${fr(an(D.S,kg)-an(D.A,kg),0)} € par an`,v:[an(D.S,kg),an(D.A,kg)],f:x=>fr(x,0)+' €',u:'par an',n:'Par kcal : +9 %. Par gramme de protéines : égalité. 1 carré = 1 lot simulé.',m:cout()}}],
+verdict:['Verdict',()=>{if(!W().some(Boolean))return{t:'Aucun critère pondéré',v:null,u:'',n:'',m:(deco=()=>{},hide)};const m=verdict(),s=m.n;return{t:s>130?'Stérilisé souvent devant':s<70?'Adulte souvent devant':'Presque à égalité',v:[s,200-s],f:x=>fr(x,0),u:'duels gagnés / 200',n:'1 carré = 1 duel simulé dans les tolérances UE, Ca/P exclu',m}}]};
 $('nav').innerHTML=Object.entries(V).map(([i,v])=>`<label><input type="radio" name="vue" id="v-${i}" value="${i}">${v[0]}</label>`).join('');
 
 let shown=null;
-const draw=now=>{const dt=t0?Math.min(1,(now-t0)/900):1;fade=dt;cx.setTransform(cv.width/w,0,0,cv.height/h,0,0);cx.clearRect(0,0,w,h);cx.lineCap='round';
+let px=1;const draw=now=>{const dt=t0?Math.min(1,(now-t0)/900):1;fade=dt;cx.setTransform(cv.width/w,0,0,cv.height/h,0,0);cx.clearRect(0,0,w,h);cx.lineCap='butt';
 for(const p of Q){const u=still.matches?1:Math.max(0,Math.min(1,dt*1.5-p.s*.5)),e=1-(1-u)**3,g=p.to,f=p.fr;let dr=g.r-f.r;dr=Math.atan2(Math.sin(dr),Math.cos(dr));const sw=Math.sin(e*Math.PI)*22*(p.s-.5);p.x=f.x+(g.x-f.x)*e+sw;p.y=f.y+(g.y-f.y)*e-sw;p.r=f.r+dr*e;p.l=f.l+(g.l-f.l)*e;p.w=f.w+(g.w-f.w)*e;p.o=f.o+(g.o-f.o)*e;
-if(p.o<.01||p.w<.1)continue;const a=Math.cos(p.r)*p.l/2,b=Math.sin(p.r)*p.l/2;cx.strokeStyle=col[p.k];for(const[z,o]of[[2.1,.13],[1,1]]){cx.globalAlpha=p.o*o;cx.lineWidth=p.w*z;cx.beginPath();cx.moveTo(p.x-a,p.y-b);cx.lineTo(p.x+a+.01,p.y+b);cx.stroke()}}
+if(p.o<.01||p.w<.1)continue;const a=Math.cos(p.r)*p.l/2,b=Math.sin(p.r)*p.l/2;cx.strokeStyle=col[p.k];cx.globalAlpha=p.o;if(dt>=1&&p.r===0){cx.fillStyle=col[p.k];const q=v=>Math.round(v*px)/px;cx.fillRect(q(p.x-p.w/2),q(p.y-p.w/2),q(p.w),q(p.w))}else{cx.lineWidth=p.w;cx.beginPath();cx.moveTo(p.x-a,p.y-b);cx.lineTo(p.x+a+.01,p.y+b);cx.stroke()}}
 cx.globalAlpha=still.matches?1:dt**2;deco();cx.globalAlpha=1;
 if(shown?.v)K.forEach((k,i)=>{const z=1-(1-dt)**3,a=shown.from?.[i]??shown.v[i];$('v'+k).textContent=shown.f(a+(shown.v[i]-a)*z)});
 raf=dt<1?requestAnimationFrame(draw):0};
-const show=(quick)=>{const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=Math.min(2,devicePixelRatio||1);w=r.width;h=r.height;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+const show=(quick)=>{const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=px=Math.min(3,devicePixelRatio||1);w=r.width;h=r.height;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
 const s=V[view][1](),same=shown&&shown.view===view;s.view=view;if(same&&shown.v&&s.v)s.from=shown.v;
 for(const p of Q){if(!p.to){p.x=w/2;p.y=h/2}p.fr={x:p.x,y:p.y,r:p.r,l:p.l,w:p.w,o:p.o};p.to=s.m(p)}
 if($('ti').textContent!==s.t)$('ti').textContent=s.t;$('note').textContent=s.n;$('uS').textContent=$('uA').textContent=s.u;if(!s.v)$('vS').textContent=$('vA').textContent='?';
-cv.setAttribute('aria-label',s.v?`${s.t}. Stérilisé : ${s.f(s.v[0])}, Adulte : ${s.f(s.v[1])}, ${s.u}.`:s.t);
-shown=s;$('k-ration').hidden=view!=='ration';$('k-verdict').hidden=view!=='verdict';$('tip').hidden=true;
+cv.setAttribute('aria-label',s.v?`${s.t}. Stérilisé : ${s.f(s.v[0])}, Adulte : ${s.f(s.v[1])}, ${s.u}.`:s.t+', aucune valeur pour les deux produits.');
+shown=s;$('k-cout').hidden=view!=='cout';$('k-verdict').hidden=view!=='verdict';$('tip').hidden=true;
 const now=performance.now();t0=quick||still.matches?now-900:now;cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)};
-const go=(v)=>{view=V[v]?v:'gras';$('v-'+view).checked=true;show()};
+const go=(v)=>{view=V[v]?v:'energie';$('v-'+view).checked=true;show()};
 const poids=()=>{C.forEach(([i],j)=>{const a=W(),t=a.reduce((x,y)=>x+y,0);$('o-'+i).textContent=(t?fr(a[j]/t*100,0):0)+' %'})};
 $('nav').addEventListener('change',e=>{go(e.target.value);try{history.replaceState(null,'','#'+view)}catch{}});
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
-$('k-ration').addEventListener('input',()=>show());
+$('k-cout').addEventListener('input',()=>show());
 $('pre').addEventListener('change',e=>{C.forEach(([i],j)=>$('w-'+i).value=PR[e.target.value][1][j]);poids();show()});
 $('w').addEventListener('input',()=>{document.querySelectorAll('[name=pre]').forEach(e=>e.checked=false);poids();if(view==='verdict')show();else go('verdict')});
-const tip=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,d=26;for(const p of Q){if(p.o<.3)continue;const ux=Math.cos(p.r),uy=Math.sin(p.r),q=Math.max(-p.l/2,Math.min(p.l/2,(x-p.x)*ux+(y-p.y)*uy)),m=Math.hypot(x-p.x-ux*q,y-p.y-uy*q);if(m<d){d=m;b=p}}const t=$('tip');t.hidden=!b?.to.t;if(b){t.textContent=b.to.t;t.style.left=Math.max(116,Math.min(innerWidth-116,e.clientX))+'px';t.style.top=Math.max(70,e.clientY)+'px'}};
+const tip=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,d=20;for(const p of Q){if(p.o<.3)continue;const ux=Math.cos(p.r),uy=Math.sin(p.r),q=Math.max(-p.l/2,Math.min(p.l/2,(x-p.x)*ux+(y-p.y)*uy)),m=Math.hypot(x-p.x-ux*q,y-p.y-uy*q);if(m<d){d=m;b=p}}const t=$('tip');t.hidden=!b?.to.t;if(b){t.textContent=b.to.t;t.style.left=Math.max(124,Math.min(innerWidth-124,e.clientX))+'px';t.style.top=Math.max(70,e.clientY)+'px'}};
 cv.addEventListener('pointermove',tip);cv.addEventListener('pointerdown',tip);cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')$('tip').hidden=true});addEventListener('scroll',()=>$('tip').hidden=true,{passive:true});
-$('tb').innerHTML=[['Protéines (%)',k=>fr(P[k].p)],['Matières grasses (%)',k=>fr(P[k].f)],['Fibres (%)',k=>fr(P[k].c)],['Cendres (%)',k=>fr(P[k].a)],['Humidité (%)',k=>fr(P[k].w,0)],['Glucides, calculés (%)',k=>fr(D[k].g)],['Calcium, phosphore',()=>'non publiés'],['Énergie (kcal/100 g)',k=>fr(D[k].me)],['Protéines (g/1 000 kcal)',k=>fr(D[k].pm)],['Lipides (g/1 000 kcal)',k=>fr(D[k].fm)],['Prix (€/kg)',k=>fr(D[k].kg,2)],['Coût (€/1 000 kcal)',k=>fr(D[k].km,2)],['Coût (€/100 g de protéines)',k=>fr(D[k].kp,2)]].map(([n,f])=>`<tr><td>${n}</td><td>${f('S')}</td><td>${f('A')}</td></tr>`).join('');
-poids();go(location.hash.slice(1)||'gras');
+$('tb').innerHTML=[['Protéines (%)',k=>fr(P[k].p)],['Matières grasses (%)',k=>fr(P[k].f)],['Fibres (%)',k=>fr(P[k].c)],['Cendres (%)',k=>fr(P[k].a)],['Humidité (%)',k=>fr(P[k].w,0)],['Glucides, calculés (%)',k=>fr(D[k].g)],['Calcium, phosphore',()=>'non publiés'],['Énergie brute (kcal/100 g)',k=>fr(D[k].ge)],['Énergie digestible (kcal/100 g)',k=>fr(D[k].de)],['Énergie métabolisable (kcal/100 g)',k=>fr(D[k].me)],['Protéines (g/1 000 kcal)',k=>fr(D[k].pm)],['Lipides (g/1 000 kcal)',k=>fr(D[k].fm)],['Prix (€/kg)',k=>fr(D[k].kg,2)],['Coût (€/1 000 kcal)',k=>fr(D[k].km,2)],['Coût (€/100 g de protéines)',k=>fr(D[k].kp,2)]].map(([n,f])=>`<tr><td>${n}</td><td>${f('S')}</td><td>${f('A')}</td></tr>`).join('');
+poids();go(location.hash.slice(1)||'energie');
 let lw=0;const ro=new ResizeObserver(()=>{const r=cv.getBoundingClientRect();if(lw&&(r.width!==w||r.height!==h))show(true);lw=1});ro.observe(cv);
 document.fonts?.ready.then(()=>{if(!raf)raf=requestAnimationFrame(draw)});
 const ids=['poids',...C.map(c=>'w-'+c[0])],hot=self.claude?.hot;
-hot?.snapshot?.(()=>({view,v:ids.map(i=>$(i).value),act:document.querySelector('[name=act]:checked').id,pre:document.querySelector('[name=pre]:checked')?.id??''}));
-hot?.ready?.(d=>{if(!d?.view)return;ids.forEach((i,j)=>{if(d.v?.[j])$(i).value=d.v[j]});if($(d.act))$(d.act).checked=true;document.querySelectorAll('[name=pre]').forEach(e=>e.checked=e.id===d.pre);poids();go(d.view)});
+hot?.snapshot?.(()=>({view,v:ids.map(i=>$(i).value),pre:document.querySelector('[name=pre]:checked')?.id??''}));
+hot?.ready?.(d=>{if(!d?.view)return;ids.forEach((i,j)=>{if(d.v?.[j])$(i).value=d.v[j]});document.querySelectorAll('[name=pre]').forEach(e=>e.checked=e.id===d.pre);poids();go(d.view)});
 }
 </script>
 </body>
