@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canaillou Pro comparé</title>
+<meta name="claude:search" content="Infographie interactive en français qui compare deux pâtées pour chat, Canaillou Pro Stérilisé et Pro Adulte : énergie, protéines, lipides, calcium et phosphore, coût. On règle le poids du chat et la pondération des critères. Comparatif nutritionnel, simulateur de ration, analyse multicritère.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17140f);--ink:light-dark(#1b1712,#f6f1e7);--mut:light-dark(#5f574c,#b9b0a1);--line:light-dark(#ddd6ca,#3d372d);--zone:light-dark(#f4f1ec,#221e17);--field:light-dark(#ffd23f,#4a3a06);--s:light-dark(#c8322b,#e5564c);--a:light-dark(#2a6fc9,#4a8ee0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(32px,5vw,64px) max(5vw,16px,50% - 560px)}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.08;margin:0 0 14px;text-wrap:balance}
+h1{font-size:clamp(33px,5vw,52px);font-weight:800}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px}
+p{margin:0 0 14px;max-width:68ch}a{color:inherit;text-underline-offset:3px}
+.mut{color:var(--mut)}small,.sm{font-size:14px}
+.zone{background:var(--zone)}
+.key{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.S{--c:var(--s)}.A{--c:var(--a)}.key{background:var(--c)}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink);margin:0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--field)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.pouches{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pouch{background:var(--c);color:#fff;border-radius:8px 8px 14px 14px;padding:0 12px 14px;border-top:12px double #fff8}
+.pouch h3{font-size:19px;margin:12px 0 10px;color:#fff}
+.fill{display:flex;flex-direction:column;gap:2px;height:290px;background:#fff;border-radius:6px;overflow:hidden;padding:2px}
+.fill div{padding:7px 9px;font-size:14px;line-height:1.2;color:#1b1712;border-radius:3px;display:flex;justify-content:space-between;align-items:center;gap:4px}
+.fill b{font:700 21px Figtree,sans-serif}
+.fill .f{background:#1b1712;color:#fff}.fill .p{background:#cfc8bb}.fill .g{background:#ece8e0}
+.verdict{font-size:18px}
+</style>
+<header>
+<div class="hero">
+<div>
+<h1>« Stérilisé » ne veut pas dire plus léger</h1>
+<p class="verdict">Dans les deux pâtées Canaillou Pro, le gras apporte la même part de l'énergie : environ 47 %. La version Stérilisé contient un peu plus de protéines et coûte 10 % de plus.</p>
+<p class="verdict"><b>Pour un chat stérilisé : Pro Stérilisé, de peu.</b> Pour un budget serré ou un chat non stérilisé, Pro Adulte se défend très bien. Dans les deux cas, la quantité servie compte davantage que le nom sur le sachet.</p>
+</div>
+<div>
+<div class="pouches" id="pouches"></div>
+<p class="sm" style="margin:12px 0 0">Origine de l'énergie, estimée à partir des taux déclarés (coefficients 3,5 / 8,5 / 3,5 kcal/g).</p>
+</div>
+</div>
+</header>
+
+<style>
+.crit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 48px;margin-top:26px}
+@media(max-width:760px){.crit{grid-template-columns:minmax(0,1fr)}}
+.crit>div{border-top:2px solid var(--ink);padding-top:14px}
+.bar{display:grid;grid-template-columns:82px 1fr 62px;gap:10px;align-items:center;font-size:15px;min-height:34px;cursor:default}
+.tr{position:relative;height:16px}
+.tr i{position:absolute;inset:0 auto 0 0;background:var(--c);border-radius:0 4px 4px 0}
+.tr u{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.bar:hover .tr i{opacity:.8}
+.none{border:2px solid var(--ink);border-radius:8px;padding:12px 14px;margin:6px 0 14px;font-weight:600}
+</style>
+<section>
+<h2>Cinq critères, dont un que personne ne peut noter</h2>
+<p>La comparaison porte sur les sachets en sauce 4 × 85 g : c'est le seul format où j'ai trouvé les deux versions. Touchez ou survolez une barre pour le détail du calcul.</p>
+<div class="crit">
+<div><h3>Protéines : avantage Stérilisé</h3><div id="c-p"></div><p class="sm mut">g pour 1 000 kcal. Trait : minimum FEDIAF pour un chat peu actif, 83,3 g.</p><p>La biodisponibilité réelle n'est pas publiée. Indices indirects : la recette Stérilisé ajoute de la méthionine et ne liste pas de céréales ; Pro Adulte en contient. Les deux restent vagues sur les viandes (4 % de poulet ou de bœuf garantis).</p></div>
+<div><h3>Calcium et phosphore : non publiés</h3><div class="none">Ratio Ca/P : inconnu pour les deux produits</div><p>La FEDIAF recommande un ratio entre 1:1 et 2:1 chez l'adulte. Ni la fiche Intermarché ni la base consultée ne donnent les teneurs. Le taux de cendres, 2,5 % dans les deux cas, ne permet pas de les déduire.</p><p>À demander au service consommateurs, surtout pour un chat âgé ou fragile des reins.</p></div>
+<div><h3>Densité énergétique : égalité</h3><div id="c-e"></div><p class="sm mut">kcal métabolisables pour 100 g, équation NRC 2006 reprise par la FEDIAF.</p><p>L'écart est inférieur à 1 %. Avec 80 % d'eau, les deux sont peu denses, ce qui aide à limiter les calories : dans un essai sur 69 chats stérilisés, seul le groupe nourri au sec a pris du poids quand la nourriture était en excès.</p></div>
+<div><h3>Lipides : égalité</h3><div id="c-f"></div><p class="sm mut">g pour 1 000 kcal. Trait : minimum FEDIAF, 22,5 g.</p><p>Après la stérilisation, le risque le mieux établi est la prise de gras, favorisée par une nourriture riche en lipides et à volonté. Sur les lipides sanguins, les petites études divergent. Aucune n'a testé ces produits : on ne peut pas promettre d'effet.</p></div>
+<div><h3>Coût de l'énergie : avantage Adulte</h3><div id="c-k"></div><p class="sm mut">€ pour 1 000 kcal, soit ce que coûte réellement le fait de nourrir le chat.</p></div>
+<div><h3>Coût des protéines : égalité</h3><div id="c-q"></div><p class="sm mut">€ pour 100 g de protéines. Le surcoût du Stérilisé correspond presque exactement à son supplément de protéines.</p></div>
+</div>
+<p id="tip" class="none" aria-live="polite" style="margin-top:26px;max-width:none">Détail : touchez une barre.</p>
+</section>
+
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 56px;margin-top:22px}
+@media(max-width:760px){.sim{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:600}label output{float:right;font-variant-numeric:tabular-nums}
+fieldset{border:0;padding:0;margin:14px 0 0}legend{font-weight:600;padding:0;margin-bottom:8px}
+.opt{display:flex;flex-wrap:wrap;gap:8px}
+.opt label{border:2px solid var(--line);border-radius:8px;padding:9px 13px;min-height:44px;font-weight:400;cursor:pointer;font-size:15px}
+.opt label:has(:checked){border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.opt label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.res>div{border-top:6px solid var(--c);padding-top:12px}
+.big{font:600 clamp(28px,4.4vw,42px)/1.1 Figtree,sans-serif;display:block}
+.res dl{margin:12px 0 0;font-size:15px}.res dt{color:var(--mut)}.res dd{margin:0 0 8px;font-weight:600}
+</style>
+<section class="zone">
+<h2>La ration change plus que la recette</h2>
+<p>Un chat stérilisé d'intérieur a besoin de 52 à 75 kcal par kg de poids métabolique, selon la FEDIAF. L'écart entre ces deux bornes pèse bien plus que l'écart entre les deux produits.</p>
+<div class="sim">
+<div>
+<label for="poids">Poids idéal du chat <output id="o-poids"></output></label>
+<input type="range" id="poids" min="2.5" max="8" step="0.1" value="4">
+<fieldset><legend>Besoin en énergie</legend><div class="opt">
+<label><input type="radio" name="act" id="act52" value="52">Très faible</label>
+<label><input type="radio" name="act" id="act75" value="75" checked>Stérilisé, moyen</label>
+<label><input type="radio" name="act" id="act100" value="100">Actif</label></div></fieldset>
+<p class="sm mut" style="margin-top:16px">Estimation si la pâtée est la seule nourriture. À ajuster selon la balance ; demandez l'avis d'un vétérinaire avant de faire maigrir un chat.</p>
+</div>
+<div><div class="res" id="res"></div><p id="simnote" style="margin-top:14px"></p></div>
+</div>
+</section>
+
+<style>
+.w{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 48px;margin:18px 0}
+@media(max-width:760px){.w{grid-template-columns:minmax(0,1fr)}}
+.score .bar{grid-template-columns:82px 1fr 74px;min-height:44px}.score .tr{height:22px}
+.score b{font-size:20px}
+</style>
+<section>
+<h2>À vous de pondérer</h2>
+<p>Chaque critère vaut 100 pour le meilleur produit ; l'autre reçoit une note proportionnelle. Le ratio Ca/P reste sans note : son poids mesure la part de votre décision qui n'est pas documentée.</p>
+<div class="opt" id="presets"></div>
+<div class="w" id="w"></div>
+<div class="score" id="score"></div>
+<p id="concl" class="none" aria-live="polite" style="max-width:none"></p>
+<p id="eff"></p>
+</section>
+
+<section class="zone">
+<h2>Ce que je recommande</h2>
+<p><b>Chat stérilisé, nourri surtout avec cette pâtée : Pro Stérilisé.</b> Un chat qui mange moins a besoin d'aliments plus concentrés en protéines, et celles-ci ne reviennent pas plus cher ici. L'avantage est petit et ne tient pas à une recette allégée.</p>
+<p><b>Budget serré, ou pâtée en simple complément : Pro Adulte.</b> Même énergie, même taux de gras, environ 10 % moins cher.</p>
+<p><b>Maladie rénale, calculs urinaires, diabète ou obésité : ni l'un ni l'autre sans avis vétérinaire.</b> Les données minérales manquent.</p>
+<p>Ma confiance dans l'écart est faible : la réglementation européenne tolère ± 2 points sur un taux de protéines inférieur à 16 %. Les 10 % et 9 % affichés pourraient donc s'inverser d'un lot à l'autre.</p>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:10px 0 26px}
+th,td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+li{margin-bottom:8px}ul{margin:0 0 24px;padding-left:20px;max-width:75ch}
+</style>
+<section>
+<h2>Données et limites</h2>
+<table><thead><tr><th>Valeur</th><th><i class="key S"></i>Stérilisé</th><th><i class="key A"></i>Adulte</th></tr></thead><tbody id="tb"></tbody></table>
+<ul>
+<li><b>Provenance des taux.</b> Intermarché ne les affiche pas en ligne. Ils viennent des extraits indexés de la base Wouafmiaou, mis à jour en septembre 2025 pour Stérilisé et en mars 2023 pour Adulte. Vérifiez-les au dos du sachet.</li>
+<li><b>Prix.</b> Relevés le 25 décembre 2026 sur intermarche.com, magasin Hyper Paris 13e : 1,84 € et 1,67 € les 4 sachets. Ils varient d'un magasin à l'autre.</li>
+<li><b>Glucides.</b> Calculés par différence : 100 moins eau, protéines, matières grasses, fibres et cendres.</li>
+<li><b>Croquettes.</b> Pro Stérilisé existe en sac de 1,5 kg (indisponible dans ce magasin). Je n'ai pas trouvé de croquettes « Pro Adulte » ; ces résultats ne s'y appliquent pas.</li>
+</ul>
+<h3>Sources</h3>
+<ul class="sm">
+<li><a href="https://www.intermarche.com/produit/eminces-sauce-pro-sterilise-poulet-b%C5%93uf-legumes-pour-chats/3250392777050">Intermarché, Pro Stérilisé</a> et <a href="https://www.intermarche.com/produit/pro-adulte-effiles-en-sauce-poulet-ou-b%C5%93uf-legumes-pour-chat/3250391539130">Pro Adulte</a> : recettes et prix</li>
+<li><a href="https://www.wouafmiaou.com/canaillou-pro-sterilise-eminces-en-sauce-poulet-haricots-verts-et-boeuf-carottes-4319.html">Wouafmiaou, Pro Stérilisé</a> et <a href="https://www.wouafmiaou.com/canaillou-pro-adulte-effiles-en-sauce-poulet-legumes-et-boeuf-legumes-3447.html">Pro Adulte</a> : taux déclarés</li>
+<li><a href="https://europeanpetfood.org/wp-content/uploads/2025/09/FEDIAF-Nutritional-Guidelines_2025-ONLINE.pdf">FEDIAF 2025</a> : besoins, ratio Ca/P, équation énergétique</li>
+<li><a href="https://www.legislation.gov.uk/eur/2009/767/annex/IV">Règlement 767/2009, annexe IV</a> : tolérances d'étiquetage</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4473177/">Essai sur l'humidité de l'aliment</a>, 69 chats stérilisés, 8 semaines</li>
+<li><a href="https://dx.doi.org/10.2460/ajvr.2004.65.1708">Gras, énergie et stérilisation</a>, 24 chats (résumé)</li>
+<li><a href="https://jn.nutrition.org/article/S0022-3166(22)15957-2/fulltext">Prise de poids après castration</a> (résumé) : triglycérides inchangés ; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5549355/">profils lipidiques avant et après stérilisation</a>, 12 chats sains : variations selon le sexe</li>
+</ul>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i),fr=(n,d=1)=>n.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const P={S:{n:'Stérilisé',p:10,f:4.5,c:.7,a:2.5,w:80,e:1.84},A:{n:'Adulte',p:9,f:4.5,c:.7,a:2.5,w:80,e:1.67}};
+const calc=(x,p=x.p)=>{const g=100-p-x.f-x.c-x.a-x.w,ge=5.7*p+9.4*x.f+4.1*(g+x.c),dig=87.9-.88*x.c/(100-x.w)*100,me=ge*dig/100-.77*p,at=3.5*p+8.5*x.f+3.5*g,kg=x.e/.34;
+return{g,ge,dig,me,kg,pm:p/me*1000,fm:x.f/me*1000,km:kg/me*100,kp:kg/p,sp:3.5*p/at*100,sf:8.5*x.f/at*100,sg:3.5*g/at*100}};
+const D={S:calc(P.S),A:calc(P.A)},K=['S','A'];
+$('pouches').innerHTML=K.map(k=>`<div class="pouch ${k}"><h3>Pro ${P[k].n}</h3><div class="fill">${[['p','Protéines',D[k].sp],['f','Gras',D[k].sf],['g','Glucides',D[k].sg]].map(([c,n,v])=>`<div class="${c}" style="flex:${v} 0 0"><span>${n}</span><b>${fr(v,0)} %</b></div>`).join('')}</div></div>`).join('');
+const bars=(id,key,max,d,tip,ref)=>{$(id).innerHTML=K.map(k=>`<div class="bar ${k}" tabindex="0" data-t="${tip(k)}"><span>${P[k].n}</span><span class="tr"><i style="width:${D[k][key]/max*100}%"></i>${ref?`<u style="left:${ref/max*100}%"></u>`:''}</span><b>${fr(D[k][key],d)}</b></div>`).join('')};
+bars('c-p','pm',130,1,k=>`${P[k].n} : ${P[k].p} % de protéines ÷ ${fr(D[k].me)} kcal/100 g × 1 000 = ${fr(D[k].pm)} g pour 1 000 kcal.`,83.3);
+bars('c-e','me',100,1,k=>`${P[k].n} : énergie brute ${fr(D[k].ge)} kcal × digestibilité ${fr(D[k].dig)} % − 0,77 × ${P[k].p} = ${fr(D[k].me)} kcal/100 g.`);
+bars('c-f','fm',60,1,k=>`${P[k].n} : 4,5 % de matières grasses ÷ ${fr(D[k].me)} kcal/100 g × 1 000 = ${fr(D[k].fm)} g pour 1 000 kcal.`,22.5);
+bars('c-k','km',7,2,k=>`${P[k].n} : ${fr(P[k].e,2)} € les 340 g, soit ${fr(D[k].kg,2)} €/kg et ${fr(D[k].km,2)} € pour 1 000 kcal.`);
+bars('c-q','kp',.6,2,k=>`${P[k].n} : ${fr(D[k].kg,2)} €/kg pour ${P[k].p*10} g de protéines par kg, soit ${fr(D[k].kp,2)} € les 100 g.`);
+for(const b of document.querySelectorAll('[data-t]'))for(const e of['pointerenter','focus','click'])b.addEventListener(e,()=>$('tip').textContent=b.dataset.t);
+
+const sim=()=>{const kg=+$('poids').value,act=+document.querySelector('[name=act]:checked').value,m=kg**.67,need=act*m,ref=83.3*75*m/1000;$('o-poids').textContent=fr(kg)+' kg';
+const r=K.map(k=>{const g=need/D[k].me*100;return{g,s:g/85,j:g/1000*D[k].kg,p:g*P[k].p/100}});
+$('res').innerHTML=K.map((k,i)=>`<div class="${k}"><b>Pro ${P[k].n}</b><span class="big">${fr(r[i].s)} sachets</span><span class="mut">par jour, soit ${fr(r[i].g,0)} g</span><dl><dt>Coût par jour</dt><dd>${fr(r[i].j,2)} €</dd><dt>Coût par an</dt><dd>${fr(r[i].j*365,0)} €</dd><dt>Protéines par jour</dt><dd>${fr(r[i].p)} g</dd></dl></div>`).join('');
+$('simnote').textContent=`Besoin estimé : ${fr(need,0)} kcal par jour. Le Stérilisé coûte ${fr((r[0].j-r[1].j)*365,0)} € de plus par an. Repère FEDIAF pour ce poids : ${fr(ref)} g de protéines par jour ; `+(r[1].p>=ref?'les deux le dépassent.':r[0].p>=ref?'seul le Stérilisé l’atteint.':'aucun ne l’atteint, le Stérilisé s’en approche davantage.')};
+$('poids').addEventListener('input',sim);document.querySelectorAll('[name=act]').forEach(e=>e.addEventListener('change',sim));sim();
+
+const C=[['prot','Protéines (indice de biodisponibilité)'],['cap','Ratio calcium/phosphore, sans note'],['ener','Faible densité énergétique'],['lip','Faible apport en lipides'],['cout','Coût de l’énergie']];
+const PR=[['Équilibré',[25,20,15,20,20]],['Chat stérilisé',[35,20,15,20,10]],['Budget',[15,15,10,15,45]]];
+$('presets').innerHTML=PR.map((p,i)=>`<label><input type="radio" name="pre" id="pre${i}" value="${i}" ${i?'':'checked'}>${p[0]}</label>`).join('');
+$('w').innerHTML=C.map(([i,n],j)=>`<div><label for="w-${i}">${n} <output id="o-${i}"></output></label><input type="range" id="w-${i}" min="0" max="50" step="5" value="${PR[0][1][j]}"></div>`).join('');
+const notes=(s,a)=>{const lo=(x,y)=>[Math.min(x,y)/x*100,Math.min(x,y)/y*100],hi=(x,y)=>[x/Math.max(x,y)*100,y/Math.max(x,y)*100];return{prot:hi(s.pm,a.pm),ener:lo(s.me,a.me),lip:lo(s.fm,a.fm),cout:lo(s.km,a.km)}};
+const tot=(n,w,ks)=>{const t=ks.reduce((q,k)=>q+w[k],0);return t?[0,1].map(i=>ks.reduce((q,k)=>q+w[k]*n[k][i],0)/t):null};
+const score=()=>{const w={};for(const[i]of C)w[i]=+$('w-'+i).value;const all=Object.values(w).reduce((x,y)=>x+y,0);
+for(const[i]of C)$('o-'+i).textContent=all?fr(w[i]/all*100,0)+' %':'0 %';
+const ks=['prot','ener','lip','cout'],n=notes(D.S,D.A),t=tot(n,w,ks);
+if(!t){$('score').innerHTML='';$('concl').textContent='Donnez du poids à au moins un critère noté.';$('eff').textContent='';return}
+$('score').innerHTML=K.map((k,i)=>`<div class="bar ${k}"><span>${P[k].n}</span><span class="tr"><i style="width:${t[i]}%"></i></span><b>${fr(t[i])}</b></div>`).join('');
+const gap=(ps,pa)=>{const q=tot(notes(calc(P.S,ps),calc(P.A,pa)),w,ks);return q[0]-q[1]},g=t[0]-t[1],lo=gap(8,11),hi=gap(12,7),sg=v=>(v>0?'+':v<0?'−':'')+fr(Math.abs(v));
+$('concl').textContent=`Écart : ${fr(Math.abs(g))} point${Math.abs(g)>=2?'s':''} en faveur de ${g>=0?'Pro Stérilisé':'Pro Adulte'}. Avec la tolérance légale sur les protéines, l’avantage du Stérilisé irait de ${sg(lo)} à ${sg(hi)} : `+(lo<0&&hi>0?'le classement peut s’inverser.':'le classement tient.')+(w.cap?` ${fr(w.cap/all*100,0)} % de votre pondération porte sur un ratio Ca/P inconnu.`:'');
+const q=tot(n,w,['prot','ener','lip']);
+if(q){const r=[q[0]/D.S.km,q[1]/D.A.km],d=(Math.max(...r)/Math.min(...r)-1)*100;$('eff').innerHTML=`<b>Rapport efficacité/coût :</b> en divisant la note nutritionnelle hors prix par le coût de 1 000 kcal, ${r[0]>r[1]?'Pro Stérilisé':'Pro Adulte'} passe devant de ${fr(d)} %. Le résultat dépend donc de la méthode autant que des produits.`}else $('eff').textContent=''};
+$('w').addEventListener('input',()=>{document.querySelectorAll('[name=pre]').forEach(e=>e.checked=false);score()});
+document.querySelectorAll('[name=pre]').forEach(e=>e.addEventListener('change',()=>{if(!e.checked)return;C.forEach(([i],j)=>$('w-'+i).value=PR[e.value][1][j]);score()}));score();
+
+$('tb').innerHTML=[['Protéines brutes (%)',k=>fr(P[k].p,1)],['Matières grasses (%)',k=>fr(P[k].f)],['Fibres brutes (%)',k=>fr(P[k].c)],['Cendres brutes (%)',k=>fr(P[k].a)],['Humidité (%)',k=>fr(P[k].w,0)],['Glucides, calculés (%)',k=>fr(D[k].g)],['Calcium, phosphore',()=>'non publiés'],['Énergie (kcal/100 g)',k=>fr(D[k].me)],['Protéines (g/1 000 kcal)',k=>fr(D[k].pm)],['Lipides (g/1 000 kcal)',k=>fr(D[k].fm)],['Prix (€/kg)',k=>fr(D[k].kg,2)],['Coût (€/1 000 kcal)',k=>fr(D[k].km,2)]].map(([n,f])=>`<tr><td>${n}</td><td>${f('S')}</td><td>${f('A')}</td></tr>`).join('');
+// Conserve les réglages quand la page est mise à jour
+const ids=['poids',...C.map(c=>'w-'+c[0])],h=self.claude?.hot;
+h?.snapshot?.(()=>({v:ids.map(i=>$(i).value),act:document.querySelector('[name=act]:checked').id,pre:document.querySelector('[name=pre]:checked')?.id??''}));
+h?.ready?.(d=>{if(!d?.v)return;ids.forEach((i,j)=>{if($(i))$(i).value=d.v[j]});if($(d.act))$(d.act).checked=true;document.querySelectorAll('[name=pre]').forEach(e=>e.checked=e.id===d.pre);sim();score()});
+}
+</script>
+</body>
+</html>
