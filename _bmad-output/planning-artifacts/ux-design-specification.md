@@ -91,3 +91,22 @@ Titres en Unbounded, texte en Instrument Sans. Une seule ambiance sombre pour le
 - [x] Chaque moitié d'iris compte 100 fibres.
 - [x] Aucune erreur de script, aucun débordement à 360 px.
 - [x] Palette validée pour le daltonisme sur le fond choisi.
+
+## 13. Révision après audit (25 décembre 2026)
+
+**Retour :** page trop verbeuse, visualisation pas assez futuriste.
+
+**Nouvelle direction :** une scène unique où des particules se réorganisent selon la question. Elle remplace l'œil fixe, les barres à fibres et les longs paragraphes des sections 7 à 9.
+
+| Vue | Ce que vaut une particule |
+|---|---|
+| Gras | 1 % de l'énergie |
+| Protéines | 1 g pour 1 000 kcal |
+| Calcium | rien : donnée non publiée |
+| Coût | 5 centimes pour 1 000 kcal |
+| Mon chat | 2 g de pâtée par jour |
+| Verdict | 1 comparaison simulée |
+
+**Corrections de l'audit :** détail affiché au point touché, tolérance du gras incluse, protéines nommées sans promesse d'absorption, cibles de 44 px, contours et traits plus contrastés, contenu principal balisé, textes longs repliés.
+
+**Règles ajoutées :** une phrase d'explication par vue ; les données simulées sont toujours annoncées comme telles.
